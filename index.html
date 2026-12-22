@@ -34,7 +34,7 @@ h1{font-size:20px;line-height:32px;font-weight:700;display:flex;align-items:cent
 .bar .search{width:600px;max-width:55%}
 .search input:placeholder-shown~.clr{display:none}.clr:hover circle{fill:var(--steel)}
 .search input,.field input{flex:1;padding:0;min-width:0;border:0;outline:0;background:none;font-weight:500}
-input::placeholder{color:var(--pewter);opacity:1}
+input::placeholder{color:var(--pewter);opacity:1;font-weight:400}
 .btn{height:32px;padding:0 12px;border-radius:2px;background:var(--blue);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .btn:hover{background:var(--sky)}
 .btn:disabled{background:var(--line);color:#fff}
@@ -127,12 +127,12 @@ tr:hover .del,.del:focus-visible{opacity:1}
 
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.2);display:grid;place-items:center;z-index:10;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.dlg{width:792px;height:640px;max-width:calc(100vw - 32px);max-height:82.5vh;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--drop);display:flex;flex-direction:column;animation:up .25s ease-out}
+.dlg{width:792px;height:auto;max-height:calc(100% - 48px);max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--drop);display:flex;flex-direction:column;animation:up .25s ease-out}
 @keyframes up{from{opacity:0;top:8px}}
 .dlg,.ask{position:relative;top:0}
 .dlg .head{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line)}
 .dlg h2{font-size:20px;line-height:32px;font-weight:700}
-.body{flex:1;min-height:0;overflow-y:auto;padding:20px 24px}
+.body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:20px 24px}
 #mdo:not(:empty){animation:fade .25s ease-out}
 .dlg{transition:height .25s ease-out,margin .25s ease-out}
 #mdo .list{height:230px;flex:none}
@@ -193,6 +193,51 @@ input[type=radio]:checked{border-color:var(--blue);box-shadow:inset 0 0 0 2px #f
 #tip{position:fixed;z-index:17;pointer-events:none;background:#EFEFEF;border:.5px solid var(--silver);border-radius:2px;padding:8px 12px;box-shadow:var(--drop);font-size:12px;line-height:20px;font-weight:500;animation:fade .12s}
 #tip ul.two{display:grid;grid-auto-flow:column;column-gap:24px}
 .list .empty{padding:32px 16px;margin:auto}
+/* ---------- roles editor (direction A) ---------- */
+#re .rlist{display:flex;flex-direction:column;gap:8px}
+#re .rcard{border:1px solid var(--silver);border-radius:4px;background:#fff}
+#re .rsum{display:flex;align-items:center;gap:16px;padding-right:16px}
+#re .rsum:hover{background:var(--page)}
+#re .rsum .tg{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 16px;text-align:left}
+#re .chev{display:flex;transition:transform .2s;color:var(--steel);transform:rotate(-90deg)}
+#re .open>.rsum .chev{transform:none}
+#re .rnm{font-weight:600;white-space:nowrap}
+#re .rnm.none{font-weight:500;color:var(--pewter)}
+#re .chips{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}
+#re .chip{min-width:0;overflow:hidden;text-overflow:ellipsis}#re .chip.more{flex:none}
+#re .chip,#re .badge{font-size:12px;line-height:16px;font-weight:500;color:var(--gray);background:var(--line);border-radius:2px;padding:2px 4px;white-space:nowrap}
+#re .rn{font-size:12px;line-height:16px;font-weight:500;color:var(--smoke);white-space:nowrap;text-align:right}
+#re .rn.err{color:var(--red)}
+#re .racts{display:flex;gap:12px;align-items:center}
+#re .ib{position:relative;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+#re .ib:hover{opacity:.8}
+#re .ib:hover::after,#re .ib:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:#EFEFEF;border:.5px solid var(--silver);border-radius:2px;padding:2px 8px;box-shadow:var(--drop);font-size:12px;line-height:20px;font-weight:500;color:var(--gray);z-index:5}
+#re .rin{padding:0 16px 16px;border-top:1px solid var(--silver)}
+#re .rin>.msg:first-child{margin:4px 0 0 32px}#re .open>.rin{border-top:0}
+#re .open>.rsum{padding:8px 16px 4px 0}#re .open>.rsum:hover{background:none}
+#re .rsum .tgx{flex:none;padding:0 0 0 16px;align-self:stretch}
+#re .rsum>.field{flex:1;min-width:0;height:32px;border:0;border-bottom:1px solid var(--silver);border-radius:0;padding:0;box-shadow:none;background:none}
+#re .rsum>.field:hover{border-bottom-color:var(--steel)}#re .rsum>.field:focus-within{border-bottom-color:var(--blue)}
+#re .pick{margin-top:12px;border:1px solid var(--silver);border-radius:4px;overflow:hidden}
+#re .pick .search{border:0;border-bottom:1px solid var(--silver);border-radius:0;height:38px}
+#re .grp+.grp{border-top:1px solid var(--silver)}
+#re .gh{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--page)}
+#re .gh .tg{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:left;font-weight:500}
+#re .gh .tg svg{color:var(--steel);transition:transform .2s;transform:rotate(-90deg)}
+#re .grp.open .gh .tg svg{transform:none}
+#re .gc{font-size:12px;line-height:16px;font-weight:500;color:var(--smoke)}
+#re .gc.has{color:var(--blue)}
+#re .sc{display:flex;gap:8px;padding:8px 16px 8px 40px;cursor:pointer;align-items:flex-start;font-weight:500}
+#re .sc:hover{background:var(--ice)}
+#re .sc.off{cursor:not-allowed}#re .sc.off .t>span:first-child{color:var(--smoke)}
+#re .sc input{margin-top:2px}
+#re .sc .t{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#re .sc small{display:block;font-size:12px;line-height:16px;color:var(--smoke)}#re .sc small.err{color:var(--red)}
+#re .ds{font-size:12px;line-height:16px;font-weight:500;color:var(--smoke);margin-top:8px}
+#re .addr{display:flex;margin-top:12px}
+#re .empty{padding:24px 16px;text-align:center}
+.ex.sc2{grid-template-columns:auto;white-space:nowrap}
+
 .empty .link{margin-top:4px}
 .foot2{display:flex;justify-content:space-between;gap:12px}
 .spin{animation:sp .8s steps(8) infinite}
@@ -231,8 +276,8 @@ input[type=radio]:checked{border-color:var(--blue);box-shadow:inset 0 0 0 2px #f
 <details id="proto" open lang="zh-Hant"><summary>Prototype 情境</summary><div class="in">
 <fieldset><legend>送出後（失敗只觸發一次）</legend>
 <label><input type="radio" name="out" value="ok" checked>成功</label>
-<label><input type="radio" name="out" value="409">409：SPA key 已存在</label>
-<label><input type="radio" name="out" value="400">400：service 已不存在</label>
+<label><input type="radio" name="out" value="409">409：App key 已存在</label>
+<label><input type="radio" name="out" value="400">400：scope 已不存在</label>
 <label><input type="radio" name="out" value="503">503：MDO 連不到</label>
 <label><input type="radio" name="out" value="half">等待後 MDO 建立失敗</label><p id="hint" role="status"></p></fieldset>
 <fieldset class="two"><legend>MDO 清單</legend>
@@ -260,6 +305,8 @@ const I={
  bin:'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.46787 3.05882C7.17564 3.05882 6.93846 3.296 6.93846 3.58824V4.11765H9.05611V3.58824C9.05611 3.296 8.81893 3.05882 8.5267 3.05882H7.46787ZM10.1149 4.11765V3.58824C10.1149 2.711 9.40389 2 8.52665 2H7.46783C6.5906 2 5.8796 2.711 5.8796 3.58824V4.11765H3.23254C2.9403 4.11765 2.70312 4.35482 2.70312 4.64706C2.70312 4.93929 2.9403 5.17647 3.23254 5.17647H3.28812L4.18971 12.587C4.27918 13.3917 4.95895 14 5.76842 14H10.2261C11.0355 14 11.7153 13.3917 11.8042 12.587L12.7064 5.17647H12.7619C13.0542 5.17647 13.2914 4.93929 13.2914 4.64706C13.2914 4.35482 13.0542 4.11765 12.7619 4.11765H10.1149ZM11.6404 5.17645H4.35254L5.24142 12.47C5.2716 12.7384 5.49819 12.9412 5.76766 12.9412H10.2253C10.4948 12.9412 10.7214 12.7384 10.7515 12.47L11.6404 5.17645ZM6.93938 6.76471C7.23162 6.76471 7.46879 7.00188 7.46879 7.29412V10.1176C7.46879 10.4099 7.23162 10.6471 6.93938 10.6471C6.64715 10.6471 6.40997 10.4099 6.40997 10.1176V7.29412C6.40997 7.00188 6.64715 6.76471 6.93938 6.76471ZM9.0548 6.76471C9.34704 6.76471 9.58421 7.00189 9.58421 7.29412V10.1177C9.58421 10.4099 9.34704 10.6471 9.0548 10.6471C8.76257 10.6471 8.52539 10.4099 8.52539 10.1177V7.29412C8.52539 7.00189 8.76257 6.76471 9.0548 6.76471Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>',
  del:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C94A69"/><g transform="translate(4 4)" fill="#fff"><path d="M7.46787 3.05882C7.17564 3.05882 6.93846 3.296 6.93846 3.58824V4.11765H9.05611V3.58824C9.05611 3.296 8.81893 3.05882 8.5267 3.05882H7.46787ZM10.1149 4.11765V3.58824C10.1149 2.711 9.40389 2 8.52665 2H7.46783C6.5906 2 5.8796 2.711 5.8796 3.58824V4.11765H3.23254C2.9403 4.11765 2.70312 4.35482 2.70312 4.64706C2.70312 4.93929 2.9403 5.17647 3.23254 5.17647H3.28812L4.18971 12.587C4.27918 13.3917 4.95895 14 5.76842 14H10.2261C11.0355 14 11.7153 13.3917 11.8042 12.587L12.7064 5.17647H12.7619C13.0542 5.17647 13.2914 4.93929 13.2914 4.64706C13.2914 4.35482 13.0542 4.11765 12.7619 4.11765H10.1149ZM11.6404 5.17645H4.35254L5.24142 12.47C5.2716 12.7384 5.49819 12.9412 5.76766 12.9412H10.2253C10.4948 12.9412 10.7214 12.7384 10.7515 12.47L11.6404 5.17645ZM6.93938 6.76471C7.23162 6.76471 7.46879 7.00188 7.46879 7.29412V10.1176C7.46879 10.4099 7.23162 10.6471 6.93938 10.6471C6.64715 10.6471 6.40997 10.4099 6.40997 10.1176V7.29412C6.40997 7.00188 6.64715 6.76471 6.93938 6.76471ZM9.0548 6.76471C9.34704 6.76471 9.58421 7.00189 9.58421 7.29412V10.1177C9.58421 10.4099 9.34704 10.6471 9.0548 10.6471C8.76257 10.6471 8.52539 10.4099 8.52539 10.1177V7.29412C8.52539 7.00189 8.76257 6.76471 9.0548 6.76471Z" fill-rule="evenodd" clip-rule="evenodd"/></g></svg>',
  pen:'<svg width="16" height="16" viewBox="4 4 16 16" fill="currentColor" aria-hidden="true"><path d="M14.0531 6.47535C14.6869 5.84155 15.7153 5.84155 16.3491 6.47535L17.5247 7.65038C18.1584 8.28472 18.1584 9.31307 17.5247 9.94687L9.94727 17.5242C9.64255 17.829 9.22959 18 8.79876 18H6.54124C6.24248 18 6 17.7575 6 17.4588V15.2007C6 14.7704 6.17103 14.3574 6.47575 14.0527L14.0531 6.47535ZM15.5841 7.24083C15.3724 7.02975 15.0304 7.02975 14.8188 7.24083L13.8018 8.25783L15.7427 10.1987L16.7596 9.18172C16.9707 8.9701 16.9707 8.62803 16.7596 8.41641L15.5841 7.24083ZM14.9766 10.964L13.0357 9.02307L7.24062 14.8181C7.13886 14.9199 7.08203 15.0574 7.08203 15.2008V16.9176H8.79831C8.94228 16.9176 9.07975 16.8608 9.18151 16.759L14.9766 10.964V10.964Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>',
+ copy:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#BED6EA"/><path transform="translate(4 4)" fill-rule="evenodd" fill="#005EB8" stroke="#005EB8" stroke-width=".5" d="M6.15357 2H12.3074C13.2421 2 13.9997 2.75767 13.9997 3.69231V9.84615C13.9997 10.7808 13.2421 11.5385 12.3074 11.5385H11.5385V12.3956C11.5385 13.2817 10.8201 14 9.93407 14H4.30769C3.03319 14 2 12.9668 2 11.6923V6.06594C2 5.17986 2.71831 4.46155 3.6044 4.46155H4.46126V3.69231C4.46126 2.75767 5.21894 2 6.15357 2ZM4.46126 5.38462H3.6044C3.22811 5.38462 2.92308 5.68966 2.92308 6.06594V11.6923C2.92308 12.457 3.54299 13.0769 4.30769 13.0769H9.93407C10.3103 13.0769 10.6154 12.7719 10.6154 12.3956V11.5385H6.15357C5.21894 11.5385 4.46126 10.7808 4.46126 9.84615V5.38462ZM6.15367 2.9231C5.72884 2.9231 5.38444 3.26749 5.38444 3.69233V9.84617C5.38444 10.271 5.72884 10.6154 6.15367 10.6154H12.3075C12.7324 10.6154 13.0767 10.271 13.0767 9.84617V3.69233C13.0767 3.26749 12.7324 2.9231 12.3075 2.9231H6.15367Z"/></svg>',
+ trash:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C94A69"/><path fill-rule="evenodd" fill="#fff" d="M11.4679 7.05882C11.1756 7.05882 10.9385 7.296 10.9385 7.58824V8.11765H13.0561V7.58824C13.0561 7.296 12.8189 7.05882 12.5267 7.05882H11.4679ZM14.1149 8.11765V7.58824C14.1149 6.711 13.4039 6 12.5267 6H11.4678C10.5906 6 9.8796 6.711 9.8796 7.58824V8.11765H7.23254C6.9403 8.11765 6.70312 8.35482 6.70312 8.64706C6.70312 8.93929 6.9403 9.17647 7.23254 9.17647H7.28812L8.18971 16.587C8.27918 17.3917 8.95895 18 9.76842 18H14.2261C15.0355 18 15.7153 17.3917 15.8042 16.587L16.7064 9.17647H16.7619C17.0542 9.17647 17.2914 8.93929 17.2914 8.64706C17.2914 8.35482 17.0542 8.11765 16.7619 8.11765H14.1149ZM15.6404 9.17645H8.35254L9.24142 16.47C9.2716 16.7384 9.49819 16.9412 9.76766 16.9412H14.2253C14.4948 16.9412 14.7214 16.7384 14.7515 16.47L15.6404 9.17645ZM10.9394 10.7647C11.2316 10.7647 11.4688 11.0019 11.4688 11.2941V14.1176C11.4688 14.4099 11.2316 14.6471 10.9394 14.6471C10.6471 14.6471 10.41 14.4099 10.41 14.1176V11.2941C10.41 11.0019 10.6471 10.7647 10.9394 10.7647ZM13.0548 10.7647C13.347 10.7647 13.5842 11.0019 13.5842 11.2941V14.1177C13.5842 14.4099 13.347 14.6471 13.0548 14.6471C12.7626 14.6471 12.5254 14.4099 12.5254 14.1177V11.2941C12.5254 11.0019 12.7626 10.7647 13.0548 10.7647Z"/></svg>',
  person:'<svg width="16" height="16" viewBox="1 1 12 12" fill="currentColor" aria-hidden="true"><path d="M6.9987 7.00016C6.35703 7.00016 5.80773 6.77169 5.35078 6.31475C4.89384 5.8578 4.66536 5.3085 4.66536 4.66683C4.66536 4.02516 4.89384 3.47586 5.35078 3.01891C5.80773 2.56197 6.35703 2.3335 6.9987 2.3335C7.64036 2.3335 8.18967 2.56197 8.64661 3.01891C9.10356 3.47586 9.33203 4.02516 9.33203 4.66683C9.33203 5.3085 9.10356 5.8578 8.64661 6.31475C8.18967 6.77169 7.64036 7.00016 6.9987 7.00016ZM2.33203 10.5002V10.0335C2.33203 9.70294 2.4171 9.39912 2.58724 9.12204C2.75738 8.84495 2.98342 8.6335 3.26536 8.48766C3.86814 8.18627 4.48064 7.96023 5.10286 7.80954C5.72509 7.65884 6.35703 7.5835 6.9987 7.5835C7.64036 7.5835 8.27231 7.65884 8.89453 7.80954C9.51675 7.96023 10.1293 8.18627 10.732 8.48766C11.014 8.6335 11.24 8.84495 11.4102 9.12204C11.5803 9.39912 11.6654 9.70294 11.6654 10.0335V10.5002C11.6654 10.821 11.5511 11.0956 11.3227 11.3241C11.0942 11.5526 10.8195 11.6668 10.4987 11.6668H3.4987C3.17786 11.6668 2.90321 11.5526 2.67474 11.3241C2.44627 11.0956 2.33203 10.821 2.33203 10.5002Z"/></svg>',
  sort:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v9M4.8 9.3 8 12.5l3.2-3.2"/></svg>',
  grp:'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.5 7.95001C7.78889 7.61668 8.01111 7.24935 8.16667 6.84801C8.32222 6.44668 8.4 6.03068 8.4 5.60001C8.4 5.17323 8.32222 4.76096 8.16667 4.36318C8.01111 3.96551 7.78889 3.59446 7.5 3.25001C7.58889 3.22779 7.67222 3.2139 7.75 3.20835C7.82778 3.20279 7.91111 3.20001 8 3.20001C8.66667 3.20001 9.23333 3.43335 9.7 3.90001C10.1667 4.36668 10.4 4.93335 10.4 5.60001C10.4 6.26668 10.1667 6.83335 9.7 7.30001C9.23333 7.76668 8.66667 8.00001 8 8.00001C7.91111 8.00001 7.825 7.99723 7.74167 7.99168C7.65833 7.98612 7.57778 7.97223 7.5 7.95001ZM10.4833 12.8C10.5833 12.6111 10.6611 12.4156 10.7167 12.2135C10.7722 12.0115 10.8 11.807 10.8 11.6V11.2667C10.8 10.8111 10.6944 10.3861 10.4833 9.99168C10.2722 9.59723 9.97778 9.26112 9.6 8.98335C10.3556 9.16112 11.0778 9.40557 11.7667 9.71668C12.4556 10.0278 12.8 10.5445 12.8 11.2667V11.6C12.8 11.93 12.6825 12.2125 12.4475 12.4475C12.2125 12.6825 11.93 12.8 11.6 12.8H10.4833ZM13 7.40001H12.2C12.03 7.40001 11.8875 7.34285 11.7725 7.22851C11.6575 7.11418 11.6 6.97251 11.6 6.80351C11.6 6.63451 11.6575 6.49168 11.7725 6.37501C11.8875 6.25835 12.03 6.20001 12.2 6.20001H13V5.40001C13 5.23001 13.0572 5.08751 13.1715 4.97251C13.2858 4.85751 13.4275 4.80001 13.5965 4.80001C13.7655 4.80001 13.9083 4.85751 14.025 4.97251C14.1417 5.08751 14.2 5.23001 14.2 5.40001V6.20001H15C15.17 6.20001 15.3125 6.25718 15.4275 6.37151C15.5425 6.48585 15.6 6.62751 15.6 6.79651C15.6 6.96551 15.5425 7.10835 15.4275 7.22501C15.3125 7.34168 15.17 7.40001 15 7.40001H14.2V8.20001C14.2 8.37001 14.1428 8.51251 14.0285 8.62751C13.9142 8.74251 13.7725 8.80001 13.6035 8.80001C13.4345 8.80001 13.2917 8.74251 13.175 8.62751C13.0583 8.51251 13 8.37001 13 8.20001V7.40001ZM4.8 8.00001C4.13333 8.00001 3.56667 7.76668 3.1 7.30001C2.63333 6.83335 2.4 6.26668 2.4 5.60001C2.4 4.93335 2.63333 4.36668 3.1 3.90001C3.56667 3.43335 4.13333 3.20001 4.8 3.20001C5.46667 3.20001 6.03333 3.43335 6.5 3.90001C6.96667 4.36668 7.2 4.93335 7.2 5.60001C7.2 6.26668 6.96667 6.83335 6.5 7.30001C6.03333 7.76668 5.46667 8.00001 4.8 8.00001ZM0 11.6V11.2667C0 10.9843 0.0694445 10.7249 0.208333 10.4883C0.347222 10.2517 0.538889 10.0556 0.783333 9.90001C1.38333 9.52223 2.02522 9.24446 2.709 9.06668C3.39278 8.8889 4.08722 8.80001 4.79233 8.80001C5.49745 8.80001 6.18889 8.89446 6.86667 9.08335C7.54445 9.27223 8.19444 9.54446 8.81667 9.90001C9.05 10.0556 9.23889 10.2517 9.38333 10.4883C9.52778 10.7249 9.6 10.9843 9.6 11.2667V11.6C9.6 11.93 9.48245 12.2125 9.24733 12.4475C9.01222 12.6825 8.72956 12.8 8.39933 12.8H1.19533C0.865111 12.8 0.583333 12.6825 0.35 12.4475C0.116667 12.2125 0 11.93 0 11.6ZM4.79167 6.80001C5.11944 6.80001 5.40278 6.68335 5.64167 6.45001C5.88056 6.21657 6 5.93601 6 5.60835C6 5.28057 5.88056 4.99723 5.64167 4.75835C5.40278 4.51946 5.11944 4.40001 4.79167 4.40001C4.464 4.40001 4.18344 4.51946 3.95 4.75835C3.71667 4.99723 3.6 5.28057 3.6 5.60835C3.6 5.93601 3.71667 6.21657 3.95 6.45001C4.18344 6.68335 4.464 6.80001 4.79167 6.80001ZM1.2 11.6H8.4V11.2667C8.4 11.1992 8.38333 11.138 8.35 11.0828C8.31667 11.0276 8.27222 10.9778 8.21667 10.9333C7.68333 10.6445 7.13056 10.4167 6.55833 10.25C5.98611 10.0833 5.39722 10 4.79167 10C4.18611 10 3.59722 10.0806 3.025 10.2417C2.45278 10.4028 1.90556 10.6333 1.38333 10.9333C1.32778 10.9778 1.28333 11.0276 1.25 11.0828C1.21667 11.138 1.2 11.1992 1.2 11.2667V11.6Z"/></svg>',
@@ -291,19 +338,33 @@ const SERVICES0={
  'reservation':['ADMIN','STORE_MANAGER','STORE_STAFF'],
  'scin':['ADMIN','VIEWER'],
  'service-management':['ADMIN','SERVICE_AGENT','SERVICE_MANAGER','VIEWER']};
-const APPS0=[['admin-svc-dev'],['axapta-erp-dev'],['bonded',['bonded']],['dealer-console',['config-bom','reservation'],'MDO Dealer Portal'],['forecast-engine-svc'],['giant-gac-role-catalog'],['mdo-ai-svc-dev'],
+/* scopes as in the new MDO build, grouped by module. third value: data-scoped */
+const CAT=[
+ ['config-bom',[['config-bom:lead-time:read','Read model lead times',1],['config-bom:order:read','Read configurator orders',1],['config-bom:parts:read','Read BOM parts',0]]],
+ ['eop-demand',[['eop-demand:read','Read demand plans',0]]],
+ ['eop-scheduling',[['eop-scheduling:read','Read production schedules',1]]],
+ ['product-hierarchy',[['product-hierarchy:read','Read product hierarchy',0]]],
+ ['reservation',[['reservation:read','Read store reservations',0]]],
+ ['service-management',[['service-management:ticket:read','Read service tickets',0]]]];
+const ALL=CAT.flatMap(([,l])=>l.map(x=>x[0]));
+const DS='What the user sees depends on the account’s Store / GSC / Factory / Supplier attributes.';
+/* Built-in Apps: roles are made in MDO and only read here */
+const builtIn=sv=>[...new Set(sv.flatMap(s=>SERVICES0[s]))].map(name=>({name,sc:ALL.filter(x=>sv.some(s=>x.startsWith(s+':')&&SERVICES0[s].includes(name)))}));
+/* Custom App made in GAC: roles are defined here and can be edited */
+const CUSTOM0={'gac-dealer-portal':[['ADMIN',['config-bom:order:read','config-bom:parts:read','reservation:read']],['SERVICE_AGENT',['config-bom:parts:read','service-management:ticket:read']],['STORE_MANAGER',['config-bom:order:read','reservation:read']],['STORE_STAFF',['reservation:read']]]};
+const APPS0=[['admin-svc-dev'],['axapta-erp-dev'],['bonded',['bonded']],['dealer-console',['config-bom','reservation']],['gac-dealer-portal',[],'MDO Dealer Portal'],['forecast-engine-svc'],['giant-gac-role-catalog'],['mdo-ai-svc-dev'],
  ['mdo-demand',['eop-demand','eop-doc','eop-order-management','eop-inventory-netting','product-hierarchy','price-record'],'GH-92 SPA e2e'],['mdo-exchange-svc-dev'],
  ['mdo-mps',['eop-inventory-netting','eop-scheduling','product-hierarchy'],'GH-91 MDO test'],['mdo-mps-svc-dev'],['platform-manager',['platform'],'GH-91 SPA e2e'],['reservation',['reservation'],'test'],
  ['reservation-svc-dev'],['sap-erp-dev'],['scin',['scin']],['service-management',['service-management']],['service-management-svc-dev'],['superbom',['config-bom','material-source-mapping']]];
 const CARDS0=[['PDP create test','1co920vigkl96j6n63vh9at24i','None'],['Jason Test PDP','7cva4gin541h027rq403o63qdi','None'],['GH-92 SPA e2e','ntuc60vkf0stcash1cse72i9c','MDO Platform'],['GH-91 MDO test','5vc8d85vq6k1q5a6n01nnoloet','MDO Platform'],['MDO Dealer Portal','6cei2sfouet6lae6f0hqknrh36','MDO Platform'],['GH-91 SPA e2e','1oqfnhhht79aj6u26ajjnta7oq','MDO Platform'],['test','3d98plkbfnrkpqfg9ffe6pvj4o','MDO Platform']];
 const GROUPS0=[['Bonded Warehouse','Bonded goods operators'],['Dealer Admins','Manage dealer accounts and settings'],['Factory Planners','Plan production by factory'],['Global Sales','Regional sales teams'],['GSC Pricing','Maintain GSC carry and price data'],['IT Support','First-line system support'],['Service Center','Handle repair and warranty cases'],['Store Booking Desk','Manage in-store reservations'],['Store Managers','Run day-to-day store operations'],['Store Staff','Serve customers in store'],['Taiwan Dealers','Dealers in Taiwan']];
-const BOUND0={'MDO Dealer Portal':[['Dealer Admins','config-bom:ADMIN'],['Service Center','config-bom:SERVICE_AGENT'],['Store Booking Desk','reservation:STORE_STAFF'],['Store Managers','config-bom:STORE_MANAGER'],['Taiwan Dealers','reservation:STORE_MANAGER']]};
+const BOUND0={'MDO Dealer Portal':[['Dealer Admins','ADMIN'],['Service Center','SERVICE_AGENT'],['Store Booking Desk','STORE_STAFF'],['Store Managers','STORE_MANAGER'],['Taiwan Dealers','STORE_MANAGER']]};
 const PERMIT=['admin','editor','viewer'];
 const ROLE=[['None','Groups get no roles'],['Permit.io','Roles come from Permit.io'],['MDO Platform','Roles come from MDO Platform']];
 
 let uid=0,apps,cards,gone,query,view,F,gen=0,fired=false;
 function reset(){gen++;
- apps=APPS0.map(([code,services=[],linked=''])=>({code,services,linked}));
+ apps=APPS0.map(([code,sv=[],linked=''])=>CUSTOM0[code]?{code,custom:true,roles:CUSTOM0[code].map(([name,sc])=>({name,sc:[...sc]})),removed:{},linked}:{code,roles:builtIn(sv),linked});
  cards=CARDS0.map(([name,id,role])=>{const a=apps.find(a=>a.linked===name);return{k:++uid,name,id,role,st:'ok',mdo:a&&{code:a.code},cb:[`https://${toCode(name)}.example.com/api/auth/callback`],so:[],groups:(BOUND0[name]||[]).map(([n,r])=>({name:n,role:r}))}});
  gone=new Set();query='';view=null;F=null;$('#modal').innerHTML='';$('#ask').innerHTML='';$('#toast').innerHTML='';history.replaceState(null,'');
  setOpt('out','ok');setOpt('load','ok');page();}
@@ -325,12 +386,13 @@ function grid(){
  $$('[data-open]',box).forEach(b=>b.onclick=()=>go(cards[b.dataset.open]));
  $$('[data-redo]',box).forEach(b=>b.onclick=()=>redo(cards.find(c=>c.k==b.dataset.redo)));
  $$('[data-drop]',box).forEach(b=>b.onclick=()=>{cards=cards.filter(c=>c.k!=b.dataset.drop);$('#toast').innerHTML='';grid();$('#new').focus({focusVisible:false})});}
-const rolesBtn=s=>`<button type="button" class="ex" data-s="${s}" aria-label="${s}, ${plural(SERVICES0[s].length,'role')}">${I.person}<span>${SERVICES0[s].length}</span></button>`;
-const svcOf=r=>r.includes(':')?r.split(':')[0]:'', roleOf=r=>r.split(':').pop();
+const scopesBtn=r=>`<button type="button" class="ex sc2" data-list="${r.sc.join('|')}" aria-label="${r.name}, ${plural(r.sc.length,'scope')}">${plural(r.sc.length,'scope')}</button>`;
 const spaOf=c=>c.mdo&&apps.find(a=>a.code===c.mdo.code);
 const isM=c=>c.role==='MDO Platform';
-const roleSets=c=>isM(c)?spaOf(c).services.map(s=>[s,SERVICES0[s].map(r=>`${s}:${r}`)]):c.role==='Permit.io'?[['',PERMIT]]:[];
-const dead=c=>isM(c)?c.groups.filter(g=>!spaOf(c).services.includes(svcOf(g.role))):[];
+const names=c=>spaOf(c).roles.map(r=>r.name);
+const roleSets=c=>isM(c)?[['',names(c)]]:c.role==='Permit.io'?[['',PERMIT]]:[];
+const lostRole=(c,r)=>!!r&&isM(c)&&!names(c).includes(r);
+const dead=c=>c.groups.filter(g=>lostRole(c,g.role));
 const desc=n=>GROUPS0.find(g=>g[0]===n)[1];
 const plural=(n,w)=>`${n} ${w}${n>1?'s':''}`;
 /* one neutral colour: GAC colours this dot by a hash of the name, which read like a status */
@@ -354,37 +416,43 @@ function general(c){
  const f=(l,v)=>`<div class="row"><span class="lab">${l}</span><div>${[].concat(v).map((x,i)=>`<div class="field" ${i?'style="margin-top:8px"':''}>${esc(x)}</div>`).join('')}</div></div>`,a=spaOf(c);
  $('#tab').innerHTML=f('Callback URL',c.cb)+(c.so.length?f('Sign-out URL',c.so):'')+f('Cognito App Client ID',c.id)+(c.secret?f('Cognito App Client Secret','••••••••••••••••••••••••'):'')+
  (isM(c)?`<div class="row"><span class="lab">Role Source</span><div><div class="field">MDO Platform</div></div></div>
- <div class="row"><span class="lab">MDO SPA</span><div><div class="field">${esc(a.code)}</div><p class="msg">Cannot be changed after creation. To change the roles, edit the services below.</p></div></div>
- <div class="row"><span class="lab">Services</span><div>${a.services.length?`<ul class="svs">${a.services.map(s=>`<li class="item"><div class="l"><span class="nm">${s}</span>${rolesBtn(s)}</div></li>`).join('')}</ul>`:'<p style="margin-bottom:12px;font-weight:500">No services</p>'}<button class="link" id="edit">${I.pen}Edit Services</button></div></div>`
+ <div class="row"><span class="lab">MDO App</span><div><div class="field">${esc(a.code)}</div><p class="msg">${a.custom?'Custom App. Cannot be changed after creation.':'Built-in App. Its roles are managed in MDO Platform.'}</p></div></div>
+ <div class="row"><span class="lab">Roles</span><div>${a.roles.length?`<ul class="svs">${a.roles.map(r=>`<li class="item"><div class="l"><span class="nm">${esc(r.name)}</span>${scopesBtn(r)}</div></li>`).join('')}</ul>`:'<p style="margin-bottom:12px;font-weight:500">No roles</p>'}${a.custom?`<button class="link" id="edit">${I.pen}Edit Roles</button>`:''}</div></div>`
  :f('Role Source',c.role));
- if($('#edit'))$('#edit').onclick=()=>editServices(c);}
-function editServices(c,add=[]){
- const a=spaOf(c);F={edit:true,code:'',card:c,spa:a,mode:'new',role:'MDO Platform',was:new Set(a.services),sv:new Set([...a.services,...add]),first:new Set([...add,...a.services]),qs:'',qa:'',seen:new Set(),load:'',api:'',gone:[]};
- shell('Edit Services');}
-async function saveServices(){
- const c=F.card,lost=c.groups.filter(g=>F.was.has(svcOf(g.role))&&!F.sv.has(svcOf(g.role)));
- if(lost.length){const s=[...new Set(lost.map(g=>svcOf(g.role)))];
-  if(!await ask(`Remove ${s.join(', ')} from this SPA? ${plural(lost.length,'group')} will lose ${lost.length>1?'their roles':'its role'}.`,'Remove',`<ul>${lost.map(g=>`<li><span>${esc(g.name)}</span><span>${g.role}</span></li>`).join('')}</ul>`)){$('#go')?.focus({focusVisible:false});return}}
+ if($('#edit'))$('#edit').onclick=()=>editRoles(c);}
+function editRoles(c,back=[]){
+ const a=spaOf(c),rs=a.roles.map((r,i)=>({id:i+1,name:r.name,sc:new Set(r.sc)}));let n=rs.length+1;
+ back.forEach(name=>{if(!rs.some(r=>r.name===name))rs.push({id:n++,name,sc:new Set((a.removed[name]||[]).filter(x=>!gone.has(x))),back:true})});
+ F={edit:true,card:c,spa:a,role:'MDO Platform',mode:'new',...reState(rs,n,back.length?rs.find(r=>r.back).id:0),was:a.roles.map((r,i)=>({id:i+1,name:r.name,sc:[...r.sc]})),seen:new Set(),load:'ok',api:'',gone:[]};
+ shell('Edit Roles');}
+async function saveRoles(){
+ const c=F.card,a=F.spa,now=F.roles.map(r=>({id:r.id,name:r.name,sc:ALL.filter(x=>r.sc.has(x))}));
+ const ren=Object.fromEntries(F.was.map(w=>[w.name,now.find(r=>r.id===w.id)?.name]).filter(([o,n])=>n&&n!==o));
+ const lost=c.groups.filter(g=>!now.some(r=>r.name===(ren[g.role]||g.role))&&a.roles.some(r=>r.name===g.role));
+ if(lost.length){const s=[...new Set(lost.map(g=>g.role))];
+  if(!await ask(`Remove ${s.join(', ')} from this App? ${plural(lost.length,'group')} will lose ${lost.length>1?'their roles':'its role'}.`,'Remove',`<ul>${lost.map(g=>`<li><span>${esc(g.name)}</span><span>${g.role}</span></li>`).join('')}</ul>`)){$('#go')?.focus({focusVisible:false});return}}
  F.busy=true;F.api='';alertBox();foot();$('#body').inert=true;
  later(900,()=>{if(!F)return;F.busy=false;$('#body').inert=false;
-  if(opt('out')==='400'&&added()){loseService(added());return}
+  if(opt('out')==='400'&&addedScope()){loseScope(addedScope());return}
   if(opt('out')==='503'){once();F.api='MDO Platform is unavailable. Your changes are kept, so you can try again later.';alertBox();foot();$('#go').focus({focusVisible:false});return}
-  F.spa.services=Object.keys(SERVICES0).filter(s=>F.sv.has(s));closeDlg();page();
-  lost.length&&view.tab==='General'?say('Services updated.',{link:`Review ${plural(lost.length,'group')}`,fn:()=>go(c,'User Group')}):say('Services updated.')});}
+  F.was.forEach(w=>{if(!now.some(r=>r.id===w.id))a.removed[w.name]=w.sc});now.forEach(r=>delete a.removed[r.name]);
+  c.groups.forEach(g=>{if(ren[g.role])g.role=ren[g.role]});
+  a.roles=now.map(({name,sc})=>({name,sc}));closeDlg();page();
+  lost.length&&view.tab==='General'?say('Roles updated.',{link:`Review ${plural(lost.length,'group')}`,fn:()=>go(c,'User Group')}):say('Roles updated.')});}
 
 /* ---------- User Group ---------- */
-const roleBtn=(g,i,c,miss)=>{if(c.role==='None')return'<span style="padding:0 16px">-</span>';const s=svcOf(g.role),x=g.role&&isM(c)&&!spaOf(c).services.includes(s);
- return`<button class="rb ${x||miss?'bad':''}" id="rb${i}" data-i="${i}" aria-haspopup="listbox" aria-label="App Role for ${esc(g.name)}${g.role?': '+g.role:''}${x?', no longer works':''}">${g.role?`${x?'':dot(g.role)}<span class="w">${x?`<s>${roleOf(g.role)}</s><small class="err">${s} was removed</small>`:`${roleOf(g.role)}${s?`<small>${s}</small>`:''}`}</span>`:'<span class="w ph">Select a role</span>'}${I.down}</button>`};
-function zero(t,b,fn){$('#tab').innerHTML=`<div class="zero">${EMPTY}<p>${t}</p><button class="btn" id="zero">${b}</button></div>`;$('#zero').onclick=fn}
+const roleBtn=(g,i,c,miss)=>{if(c.role==='None')return'<span style="padding:0 16px">-</span>';const x=lostRole(c,g.role);
+ return`<button class="rb ${x||miss?'bad':''}" id="rb${i}" data-i="${i}" aria-haspopup="listbox" aria-label="App Role for ${esc(g.name)}${g.role?': '+g.role:''}${x?', no longer works':''}">${g.role?`${x?'':dot(g.role)}<span class="w">${x?`<s>${g.role}</s><small class="err">Removed from this App</small>`:g.role}</span>`:'<span class="w ph">Select a role</span>'}${I.down}</button>`};
+function zero(t,b,fn){$('#tab').innerHTML=`<div class="zero">${EMPTY}<p>${t}</p>${b?`<button class="btn" id="zero">${b}</button>`:''}</div>`;if(b)$('#zero').onclick=fn}
 function groupTab(c){
- if(!c.groups.length)return isM(c)&&!spaOf(c).services.length?zero('This SPA has no services, so there are no roles to give groups yet.','Edit Services',()=>editServices(c)):zero('Assign the user group first',I.grp+'Assign Group',()=>nav({c,tab:'User Group',page:'assign'}));
+ if(!c.groups.length)return isM(c)&&!spaOf(c).roles.length?(spaOf(c).custom?zero('This App has no roles yet, so there is nothing to give groups.','Edit Roles',()=>editRoles(c)):zero('This App has no roles in MDO Platform yet, so there is nothing to give groups.')) :zero('Assign the user group first',I.grp+'Assign Group',()=>nav({c,tab:'User Group',page:'assign'}));
  view.sel=new Set();view.q=view.q||'';view.top=new Set(dead(c)); // roles that stopped working come first; a row stays put while it is being fixed
  $('#tab').innerHTML=`<div id="al"></div><div class="tools"><div class="search">${I.find}<input id="gq" aria-label="Search Group Name" placeholder="Search Group Name">${CLR}</div></div><div id="tb"></div>`;
  $('#gq').value=view.q;$('#gq').oninput=e=>{view.q=e.target.value;view.sel.clear();rows(c)};rows(c);}
 function rows(c){
- const d=dead(c),miss=[...new Set(d.map(g=>svcOf(g.role)))].filter(s=>!gone.has(s)),n=d.length;
- $('#al').innerHTML=n?`<div class="alert" role="alert">${I.warn}<span>${n>1?`${n} groups have roles that no longer work`:'1 group has a role that no longer works'} because ${miss.join(', ')} ${miss.length>1?'were':'was'} removed from this SPA. Choose another role, remove the ${n>1?'groups':'group'}, or <button class="link" id="undo">add ${miss.join(', ')} back</button>.</span></div>`:'';
- if(n)$('#undo').onclick=()=>editServices(c,miss);
+ const d=dead(c),miss=[...new Set(d.map(g=>g.role))],n=d.length,a=spaOf(c),back=a?.custom&&miss.every(r=>a.removed[r]);
+ $('#al').innerHTML=n?`<div class="alert" role="alert">${I.warn}<span>${n>1?`${n} groups have roles that no longer work`:'1 group has a role that no longer works'} because ${miss.join(', ')} ${miss.length>1?'were':'was'} removed from this App. Choose another role${back?`, remove the ${n>1?'groups':'group'}, or <button class="link" id="undo">add ${miss.join(', ')} back</button>`:` or remove the ${n>1?'groups':'group'}`}.</span></div>`:'';
+ if(n&&back)$('#undo').onclick=()=>editRoles(c,miss);
  const t=$('[data-tab="User Group"] .num');if(t&&!n)t.remove();else if(t)t.firstChild.textContent=n;
  const m=c.groups.filter(g=>g.name.toLowerCase().includes(view.q.trim().toLowerCase())).sort((a,b)=>view.top.has(b)-view.top.has(a)),age=g=>Date.now()-(g.at||0);
  if(!m.length){$('#tb').innerHTML='<p class="empty">No matching results</p>';bar(0);return}
@@ -442,7 +510,7 @@ function pickRole(b,c,now,done){
   if(st==='slow'){u.innerHTML=`<li style="padding:12px 16px 4px" aria-busy="true"><span class="sr">Loading roles</span>${'<div class="sk" style="height:20px;margin-bottom:16px"></div>'.repeat(4)}</li>`;return}
   if(st==='err'||st==='none'){u.innerHTML=`<li class="empty" style="padding:24px 16px">${st==='err'?'<p>MDO Platform roles could not be loaded.</p><button type="button" class="link">Try again</button>':'No MDO Platform roles yet'}</li>`;const a=$('.link',u);if(a)a.onclick=()=>{setOpt('load','slow');draw();later(700,()=>{setOpt('load','ok');if(p.isConnected){draw();place();q.focus({preventScroll:true})}})};return}
   for(const[s,r]of sets){const m=r.filter(x=>x.toLowerCase().includes(t));if(!m.length)continue;if(s)h+=`<li class="g" role="presentation">${s}</li>`;
-   for(const x of m){h+=`<li class="opt" role="option" id="op${vis.length}" aria-selected="${x===now}" aria-label="${x}">${dot(x)}<span class="w">${roleOf(x)}</span>${x===now?I.tick:''}</li>`;vis.push(x)}}
+   for(const x of m){h+=`<li class="opt" role="option" id="op${vis.length}" aria-selected="${x===now}" aria-label="${x}">${dot(x)}<span class="w">${x}</span>${x===now?I.tick:''}</li>`;vis.push(x)}}
   u.innerHTML=h||'<li class="empty" style="padding:24px 16px">No matching results</li>';$$('.opt',u).forEach((x,i)=>{x.onmousedown=e=>e.preventDefault();x.onmousemove=()=>cur!==i&&mark(i);x.onclick=()=>take(i)});mark(t?0:Math.max(0,vis.indexOf(now)),true)};
  q.oninput=draw;q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark(cur+(e.key==='ArrowDown'?1:-1),true)}else if(e.key==='Enter'){e.preventDefault();take(cur)}else if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();closeRoles();b.focus()}};
  const out=e=>{if(!p.contains(e.target)&&!b.contains(e.target))closeRoles()};
@@ -452,7 +520,7 @@ function pickRole(b,c,now,done){
 
 /* ---------- roles tooltip ---------- */
 function tip(b){$('#tip')?.remove();$$('[aria-describedby=tip]').forEach(x=>x.removeAttribute('aria-describedby'));if(!b)return;
- const r=SERVICES0[b.dataset.s],two=r.length>7,t=document.createElement('div');t.id='tip';t.role='tooltip';
+ const r=b.dataset.list.split('|').filter(Boolean),two=r.length>7,t=document.createElement('div');t.id='tip';t.role='tooltip';
  t.innerHTML=`<ul ${two?`class="two" style="grid-template-rows:repeat(${Math.ceil(r.length/2)},auto)"`:''}>${r.map(x=>`<li>${x}</li>`).join('')}</ul>`;document.body.append(t);b.setAttribute('aria-describedby','tip');
  const a=b.getBoundingClientRect(),h=t.offsetHeight,up=a.top-h+2;t.style.left=Math.max(8,a.right-t.offsetWidth-8)+'px';t.style.top=(up>8?up:a.bottom-2)+'px'}
 document.addEventListener('mousemove',e=>{const b=e.target.closest?.('.ex');if(b?b.getAttribute('aria-describedby')!=='tip':$('#tip'))tip(b)});
@@ -472,8 +540,8 @@ const newId=()=>Array.from({length:26},()=>'0123456789abcdefghijklmnopqrstuv'[Ma
 function run(c,fail){c.st='run';grid();say('Your application is creating.');later(3500,()=>{
  if(fail){c.st='failed';c.id='';grid();if(!F)$('.card.failed')?.scrollIntoView({block:'nearest'});say(`${c.name} wasn’t created because MDO Platform failed.`,{bad:true,link:'Try Again',fn:()=>redo(c)});return}
  c.st='ok';c.id=newId();link(c);grid();say(`${c.name} has been successfully created.`,{link:'Assign Group',fn:()=>go(c,'User Group')})})}
-function redo(c){if(!cards.includes(c)||c.st!=='failed')return;$('#toast').innerHTML='';if(F)closeDlg();if(view)nav(null);openDlg();Object.assign(F,structuredClone(c.form),{redo:c.k});draw();$('#dt').focus({focusVisible:false})}
-function link(c){if(!c.mdo)return;const a=apps.find(a=>a.code===c.mdo.code);a?a.linked=c.name:apps.push({code:c.mdo.code,services:c.mdo.services,linked:c.name})}
+function redo(c){if(!cards.includes(c)||c.st!=='failed')return;$('#toast').innerHTML='';if(F)closeDlg();if(view)nav(null);openDlg();Object.assign(F,structuredClone(c.form),{redo:c.k,rq:'',rtried:false});draw();$('#dt').focus({focusVisible:false})}
+function link(c){if(!c.mdo)return;const a=apps.find(a=>a.code===c.mdo.code);a?a.linked=c.name:apps.push({code:c.mdo.code,custom:true,roles:c.mdo.roles,removed:{},linked:c.name})}
 let tt;function say(t,o={}){clearTimeout(tt);
  $('#toast').innerHTML=`<div class="${o.bad?'x':''}${o.mid?' mid':''}"${o.bad?' role="alert"':''}>${o.bad?I.warn:I.ok}<span class="t">${esc(t)}</span>${o.link?`<button class="link">${o.link}</button>`:''}</div>`;
  if(o.link)$('#toast .link').onclick=async()=>{if((F||view?.l?.some(g=>g.on))&&!await ask('Leave without saving? What you entered will be lost.','Leave'))return;if(F)closeDlg();$('#toast').innerHTML='';o.fn()};tt=setTimeout(()=>$('#toast').innerHTML='',o.link||o.mid?8000:4000)}
@@ -481,12 +549,13 @@ let tt;function say(t,o={}){clearTimeout(tt);
 /* ---------- create dialog ---------- */
 const urlErr=(v,n)=>!v.trim()?n+' is required':v.length>1024?'1024/1024':!/^(https:\/\/.+|http:\/\/localhost)/.test(v.trim())?'Must start with https:// or be http://localhost':'';
 const nameErr=v=>!v.trim()?'Application Name is required':v.trim().length>63?'63/63':!/^[0-9a-zA-Z\s\\.@+=\-,]+$/.test(v)?'Application Name only support alphanumeric, spaces, and + = , . @ -':'';
-const codeErr=v=>!v?'SPA key is required':v.length>80?'SPA key can have up to 80 characters':!/^[0-9a-zA-Z]/.test(v)?'Start with a letter or number':!/^[\w-]+$/.test(v)?'Use only letters, numbers, _ and -':'';
+const codeErr=v=>!v?'App key is required':v.length>80?'App key can have up to 80 characters':!v.startsWith('gac-')?'Start with “gac-”':!/^gac-[a-z0-9]/.test(v)?'Add a letter or number after “gac-”':!/^[a-z0-9-]+$/.test(v)?'Use only lowercase letters, numbers and -':'';
 const toCode=n=>n.trim().toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^[^a-z0-9]+|-+$/g,'');
+const toKey=n=>{const b=toCode(n).replace(/_/g,'-').replace(/^gac-/,'');return b?'gac-'+b:''};
 const isMdo=()=>F.role==='MDO Platform';
 
 function openDlg(){
- F={name:'',cb:[''],so:[''],role:'None',secret:false,mode:'new',code:'',codeTouched:false,app:'',sv:new Set(),qs:'',qa:'',seen:new Set(),busy:false,load:'',api:'',codeApi:null,gone:[]};shell('Create Application');}
+ F={name:'',cb:[''],so:[''],role:'None',secret:false,mode:'new',code:'',codeTouched:false,app:'',...reState([{id:1,name:'',sc:new Set()}],2,1),qa:'',seen:new Set(),busy:false,load:'',api:'',codeApi:null,gone:[]};shell('Create Application');}
 function shell(title){const back=document.activeElement?.id;F.back=back;
  $('#modal').innerHTML=`<div class="mask"><form class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" novalidate><div class="head"><h2 id="dt" tabindex="-1">${title}</h2></div><div class="body" id="body"></div><div class="foot" id="foot"></div></form></div>`;
  const d=$('.dlg');d.onsubmit=e=>{e.preventDefault();next()};
@@ -496,11 +565,12 @@ function shell(title){const back=document.activeElement?.id;F.back=back;
 function closeDlg(){tip();const b=F?.back;F=null;alertBox();hint();$('#modal').innerHTML='';(b&&document.getElementById(b)||$('#new'))?.focus({focusVisible:false})}
 
 const onMdo=()=>F.edit||isMdo();
-function draw(){$('#body').innerHTML=F.edit?editBody():form();$('#body').scrollTop=0;if(!F.edit)bind1();if(onMdo())bind2();foot();fit();}
+function draw(){$('#body').innerHTML=F.edit?editBody():form();$('#body').scrollTop=0;if(!F.edit)bind1();if(onMdo())bind2();foot();fit();if(F.edit&&F.ropen)setTimeout(()=>F&&$('#re .open')?.scrollIntoView({block:'nearest'}),0)}
 function drawMdo(move){$('#mdo').innerHTML=isMdo()?mdoPart():'';if(isMdo())bind2();foot();fit();
  if(move&&isMdo())setTimeout(()=>$('#mdo')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),270)}
 /* height follows the content. keep: a message came or went, so the top edge (and the field being typed in) stays put */
-function fit(keep){const d=$('.dlg');if(!d||F.edit)return;const first=!d.style.height,need=d.offsetHeight-$('#body').offsetHeight+$('.step').offsetHeight+40,top=parseFloat(d.style.marginTop)||0,s=d.style;
+/* CSS sizes the dialog now: height follows content, capped at viewport - 48px */
+function fit(keep){return;const d=$('.dlg');if(!d||F.edit)return;const first=!d.style.height,need=d.offsetHeight-$('#body').offsetHeight+$('.step').offsetHeight+40,top=parseFloat(d.style.marginTop)||0,s=d.style;
  if(first)s.transition='none';s.alignSelf='start';
  if(keep)s.height=Math.min(need,innerHeight-16-top,innerHeight*.825)+'px';else{const x=Math.min(need,innerHeight*.825);s.height=x+'px';s.marginTop=(innerHeight-x)/2+'px'}
  if(first){d.offsetHeight;s.transition=''}}
@@ -510,10 +580,11 @@ function foot(){
  $('#foot').innerHTML=`<span class="sp"></span><button type="button" class="link" id="cancel" ${F.busy?'disabled':''}>Cancel</button><button class="btn" id="go" ${dis?'disabled':''}>${F.busy?`${I.spin}${F.edit?'Saving':'Creating'}`:F.edit?'Save':'Create'}</button>`;
  $('#cancel').onclick=closeDlg;}
 function refreshBtn(){const b=$('#go');if(b&&!F.busy)b.disabled=F.edit&&!changed();hint()}
-const changed=()=>F.sv.size!==F.was.size||[...F.sv].some(s=>!F.was.has(s));
+const sig=l=>JSON.stringify(l.map(r=>[r.id,r.name,ALL.filter(x=>r.sc.has?r.sc.has(x):r.sc.includes(x))]));
+const changed=()=>sig(F.roles)!==sig(F.was);
 function alertBox(){F?.api?say(F.api,{bad:true,mid:true}):$('#toast .mid')&&($('#toast').innerHTML='')}
 const errs1=()=>({name:nameErr(F.name),...Object.fromEntries(F.cb.map((v,i)=>['cb'+i,urlErr(v,'Callback URL')])),...Object.fromEntries(F.so.map((v,i)=>['so'+i,v.trim()&&urlErr(v,'Sign-out URL')]))});
-const errs2=()=>F.mode==='new'?{code:F.edit?'':codeErr(F.code)||(taken()?'api':''),sv:F.sv.size?'':'Select at least one service'}:{app:F.app?'':'Select an MDO SPA'};
+const errs2=()=>F.mode==='new'?{code:F.edit?'':codeErr(F.code)||(taken()?'api':''),roles:rolesErr()}:{app:F.app?'':'Select an MDO App'};
 const taken=()=>F.load==='ok'&&apps.find(a=>a.code.toLowerCase()===F.code.toLowerCase())||F.codeApi;
 const errs=()=>({...(F.edit?{}:errs1()),...(onMdo()?errs2():{})});
 const valid=()=>!Object.values(errs()).some(Boolean);
@@ -531,7 +602,7 @@ const demoUrl=k=>{const n=toCode(F.name)||'dealer-service',p=k==='cb'?'/api/auth
 let press=false;addEventListener('pointerdown',()=>press=true,true);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>press=false,true);
 function bind1(){
  const on=(id,set)=>{const i=$('#'+id);i.oninput=()=>{set(i.value);F.seen.add(id);paint1()};i.onblur=()=>{if(!F)return;F.seen.add(id);press?addEventListener('pointerup',()=>setTimeout(()=>F&&!F.edit&&paint1(),350),{once:true}):paint1()}};
- on('name',v=>{F.name=v;if(!F.codeTouched){F.code=toCode(v);F.codeApi=null;if($('#code')){$('#code').value=F.code;paint2()}}});
+ on('name',v=>{F.name=v;if(!F.codeTouched){F.code=toKey(v);F.codeApi=null;if($('#code')){$('#code').value=F.code;paint2()}}});
  for(const k of['cb','so'])F[k].forEach((_,i)=>{on(k+i,v=>F[k][i]=v);
   // demo helper, not part of the product: double-click an empty URL field to fill in a sample
   const u=$('#'+k+i);u.ondblclick=()=>{if(u.value)return;u.value=demoUrl(k);u.oninput()}});
@@ -549,90 +620,134 @@ function bind1(){
  li.forEach((x,i)=>{x.onmousedown=e=>e.preventDefault();x.onmouseenter=()=>mark(i);x.onclick=()=>pick(i)});
  paint1();}
 
-function editBody(){return `<div class="step" id="s2"><div class="row"><span class="lab">MDO SPA</span><span style="font-weight:500">${esc(F.spa.code)}</span></div><div class="row grow"><span class="lab req" id="list-l">Services</span><div class="box"><div class="list" id="list"></div><p class="msg" id="list-m" aria-live="polite"></p></div></div></div>`}
+function editBody(){return `<div class="step"><div class="row"><span class="lab">MDO App</span><span style="font-weight:500">${esc(F.spa.code)}</span></div>${rolesRow()}</div>`}
 function mdoPart(){const n=F.mode==='new',card=(v,t)=>`<label><input type="radio" name="mode" value="${v}" ${F.mode===v?'checked':''}>${t}</label>`;
- return `<div class="row"><span class="lab req" id="mode-l">MDO SPA</span><div><div class="radios" role="radiogroup" aria-labelledby="mode-l">${card('new','Create a new SPA')}${card('old','Use an existing SPA')}</div></div></div>
- ${n?`<div class="row"><label class="lab req" for="code">SPA key</label><div><div class="field"><input id="code" autocomplete="off" spellcheck="false" placeholder="Enter SPA key" aria-describedby="code-m" value="${esc(F.code)}"></div><p class="msg" id="code-m"></p></div></div>`:''}
- <div class="row"><span class="lab req" id="list-l">${n?'Services':'Existing SPA'}</span><div><div class="list" id="list"></div><p class="msg" id="list-m" aria-live="polite"></p></div></div>`}
+ return `<div class="row"><span class="lab req" id="mode-l">MDO App</span><div><div class="radios" role="radiogroup" aria-labelledby="mode-l">${card('new','Create a new App')}${card('old','Use an existing App')}</div>${n?'<p class="msg">Custom Apps can’t use delegation or platform scopes.</p>':''}</div></div>
+ ${n?`<div class="row"><label class="lab req" for="code">App key</label><div><div class="field"><input id="code" autocomplete="off" spellcheck="false" placeholder="Enter App key" aria-describedby="code-m" value="${esc(F.code)}"></div><p class="msg" id="code-m"></p></div></div>${rolesRow()}`
+ :`<div class="row"><span class="lab req" id="list-l">Existing App</span><div><div class="list" id="list"></div><p class="msg" id="list-m" aria-live="polite"></p></div></div>`}`}
 function bind2(){
  $$('[name=mode]').forEach(r=>r.onchange=()=>{F.mode=r.value;F.api='';alertBox();drawMdo();$('#mdo').style.animation='none';$(`[name=mode][value=${F.mode}]`).focus()});
  const c=$('#code');if(c){c.oninput=()=>{F.code=c.value.trim();F.codeTouched=true;F.codeApi=null;F.seen.add('code');paint2()};c.onblur=()=>{if(!F||taken())return;F.seen.add('code');paint2()}}
+ if(F.mode==='new'||F.edit){reDraw();if(!F.edit&&!F.load)F.load='ok';return}
  if(!F.load)fetchList();else list();}
-function fetchList(){F.load='wait';list();if(opt('load')==='slow')return;later(700,()=>{if(!F||opt('load')==='slow')return;F.load=opt('load')==='off'?'err':opt('load');list()})}
+function fetchList(){F.load='wait';if(F.mode==='new'||F.edit){F.load='ok';reDraw();return}list();if(opt('load')==='slow')return;later(700,()=>{if(!F||opt('load')==='slow')return;F.load=opt('load')==='off'?'err':opt('load');list()})}
 function list(){
- const L=$('#list');if(!L)return;const n=F.mode==='new',w=n?'services':'SPAs',k=n?'qs':'qa';
+ const L=$('#list');if(!L)return;const n=false,w='Apps',k='qa';
  if(F.load==='wait')L.innerHTML=`<div style="padding:12px 16px" aria-busy="true"><span class="sr">Loading ${w}</span>${'<div class="sk" style="height:20px;margin-bottom:16px"></div>'.repeat(n?5:7)}</div>`;
- else if(F.load==='err'){L.innerHTML=`<div class="empty"><p>MDO ${n?'Platform services':'SPAs'} could not be loaded.</p><button type="button" class="link">Try again</button></div>`;$('.link',L).onclick=fetchList}
- else if(F.load==='none')L.innerHTML=`<div class="empty"><p>No MDO ${n?'Platform services':'SPAs'} yet</p></div>`;
+ else if(F.load==='err'){L.innerHTML=`<div class="empty"><p>MDO Apps could not be loaded.</p><button type="button" class="link">Try again</button></div>`;$('.link',L).onclick=fetchList}
+ else if(F.load==='none')L.innerHTML=`<div class="empty"><p>No MDO Apps yet</p></div>`;
  else{L.innerHTML=`<div class="search">${I.find}<input id="lq" aria-label="Search ${w}" placeholder="Search ${w}">${CLR}</div><ul class="items" aria-labelledby="list-l"></ul>`;
   const q=$('#lq');q.value=F[k];q.oninput=()=>{F[k]=q.value;items()};q.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};items()}
  paint2();}
-const usedBy=s=>F.card.groups.filter(g=>svcOf(g.role)===s);
-function usedNote(s){if(!F.edit)return'';const n=usedBy(s).length;if(!n)return'';const g=n>1?n+' groups':'1 group';
- return F.sv.has(s)?`<small>Used by ${g}</small>`:`<small class="err">${g} will lose ${n>1?'their':'its'} role</small>`}
 function items(){
- const u=$('.items');if(!u)return;const n=F.mode==='new',q=F[n?'qs':'qa'].trim().toLowerCase(),keep=document.activeElement?.id,top=u.scrollTop;
- if(n){const m=Object.entries(SERVICES0).filter(([s])=>s.includes(q)&&(!gone.has(s)||F.gone.includes(s))).sort(([a],[b])=>F.edit?F.first.has(b)-F.first.has(a):0);
-  u.innerHTML=m.map(([s])=>{const g=gone.has(s);return `<li class="item ${g?'off':''}"><div class="l"><label><input type="checkbox" id="sv-${s}" value="${s}" ${F.sv.has(s)?'checked':''} ${g?'disabled':''}><span><span class="nm">${s}</span>${g?'<small class="err">No longer available in MDO Platform</small>':usedNote(s)}</span></label>${g?'':rolesBtn(s)}</div></li>`}).join('');
-  $$('input',u).forEach(i=>i.onchange=()=>{i.checked?F.sv.add(i.value):F.sv.delete(i.value);F.seen.add('sv');F.api='';alertBox();if(F.edit)items();paint2()});
-  $$('.ex',u).forEach(b=>b.onclick=e=>e.detail&&document.getElementById('sv-'+b.dataset.s).click());
- }else{const rank=a=>a.linked?2:a.services.length?0:1;
-  const m=apps.filter(a=>(a.code+' '+a.services.join(' ')).toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b)||a.code.localeCompare(b.code));
-  u.innerHTML=m.map(a=>`<li class="item ${a.linked?'off':''}"><label><input type="radio" name="app" id="ap-${a.code}" value="${esc(a.code)}" ${F.app===a.code?'checked':''} ${a.linked?'disabled':''}><span><span class="nm">${esc(a.code)}</span><small>${a.linked?'Linked to '+esc(a.linked):a.services.join(', ')||'No services'}</small></span></label></li>`).join('');
+ const u=$('.items');if(!u)return;const q=F.qa.trim().toLowerCase(),keep=document.activeElement?.id,top=u.scrollTop;
+ {const rank=a=>a.linked?2:a.roles.length?0:1,rn=a=>a.roles.map(r=>r.name).join(', ');
+  const m=apps.filter(a=>(a.code+' '+rn(a)).toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b)||a.code.localeCompare(b.code));
+  u.innerHTML=m.map(a=>`<li class="item ${a.linked?'off':''}"><label><input type="radio" name="app" id="ap-${a.code}" value="${esc(a.code)}" ${F.app===a.code?'checked':''} ${a.linked?'disabled':''}><span><span class="nm">${esc(a.code)}</span><small>${a.linked?'Linked to '+esc(a.linked):rn(a)||'No roles'}</small></span></label></li>`).join('');
   $$('input',u).forEach(i=>i.onchange=()=>{F.app=i.value;F.seen.add('app');F.api='';alertBox();paint2()});}
  if(!u.innerHTML)u.innerHTML='<li class="empty">No matching results</li>';
- u.scrollTop=top;if(keep&&/^(sv|ap)-/.test(keep))document.getElementById(keep)?.focus();}
+ u.scrollTop=top;if(keep&&/^ap-/.test(keep))document.getElementById(keep)?.focus();}
 function paint2(){
+ if(F.mode==='new'||F.edit){
+  if(!F.edit&&$('#code')){const e=errs2();show('code',e.code==='api'?'':e.code,(F.name.trim()&&!F.code?'Enter an App key. ':'')+'Starts with “gac-”. Cannot be changed after creation.');
+   const T=taken();if(T&&!codeErr(F.code)){const i=$('#code');i.closest('.field').classList.add('bad');i.setAttribute('aria-invalid',true);const x=$('#code-m');x.classList.add('err');
+    x.innerHTML=T.linked?`This App key is already used by ${esc(T.linked)}.`:'This App key already exists.<button type="button" class="link">Use the existing App</button>';
+    const b=$('.link',x);if(b)b.onclick=()=>{F.mode='old';F.app=T.code;F.codeApi=null;F.codeTouched=false;F.code=toKey(F.name);F.qa='';F.load='';drawMdo();$('#mdo').style.animation='none';later(800,()=>{const r=document.getElementById('ap-'+F.app);r?.focus();r?.scrollIntoView({block:'nearest'})})}}}
+  const m=$('#re-m');if(m){const n=F.roles.filter(rBad).length,bad=F.rtried&&(n||!F.roles.length);m.classList.toggle('err',!!bad);
+   m.textContent=bad?(F.roles.length?`${n>1?n+' roles need':'1 role needs'} a name and at least one scope.`:'Add at least one role'):'Each role needs a name and at least one scope.'}
+  refreshBtn();fit(true);return}
  if(!$('#list'))return;const e=errs2(),m=$('#list-m'),L=$('#list');
- if(F.mode==='new'){
-  if(!F.edit)show('code',e.code==='api'?'':e.code,(F.name.trim()&&!F.code?'Enter an SPA key. ':'')+'Cannot be changed after creation.');
-  const T=taken();if(!F.edit&&T&&!codeErr(F.code)){const i=$('#code');i.closest('.field').classList.add('bad');i.setAttribute('aria-invalid',true);const x=$('#code-m');x.classList.add('err');
-   x.innerHTML=T.linked?`This SPA key is already used by ${esc(T.linked)}.`:'This SPA key already exists.<button type="button" class="link">Use the existing SPA</button>';
-   const b=$('.link',x);if(b)b.onclick=()=>{F.mode='old';F.app=T.code;F.codeApi=null;F.codeTouched=false;F.code=toCode(F.name);F.qa='';drawMdo();$('#mdo').style.animation='none';const r=document.getElementById('ap-'+F.app);r?.focus();r?.scrollIntoView({block:'nearest'})}}
-  const bad=e.sv&&F.seen.has('sv');L.classList.toggle('bad',!!bad);m.classList.toggle('err',!!bad);
-  const roles=[...F.sv].reduce((t,s)=>t+SERVICES0[s].length,0);
-  m.textContent=bad?e.sv:F.sv.size?`${F.sv.size} selected, ${roles} ${roles>1?'roles':'role'} available to groups`:'';
- }else{const bad=e.app&&F.seen.has('app'),a=apps.find(a=>a.code===F.app);L.classList.toggle('bad',!!bad);m.classList.toggle('err',!!bad);
-  m.textContent=bad?e.app:a&&!a.services.length?'This SPA has no services, so groups can’t be given roles.':'';}
+ {const bad=e.app&&F.seen.has('app'),a=apps.find(a=>a.code===F.app);L.classList.toggle('bad',!!bad);m.classList.toggle('err',!!bad);
+  m.textContent=bad?e.app:a&&!a.roles.length?'This App has no roles, so groups can’t be given roles.':'';}
  refreshBtn();fit(true);}
+
+/* ---------- roles editor (direction A) ---------- */
+function reState(roles,rnext,ropen){return{roles,rnext,ropen,rq:'',gOpen:new Set(['config-bom']),rtried:false}}
+const snake=v=>v.toUpperCase().replace(/[\s\-.]+/g,'_').replace(/[^A-Z0-9_]/g,'');
+const rNameErr=r=>!r.name?'Role name is required':!/^[A-Z]/.test(r.name)?'Start with a letter A–Z':r.name.length>50?'50/50':F.roles.some(o=>o!==r&&o.name===r.name)?'Another role already uses this name':'';
+const rScErr=r=>r.sc.size?'':'Select at least one scope';
+const rBad=r=>rNameErr(r)||rScErr(r);
+const rolesErr=()=>!F.roles.length?'Add at least one role':F.roles.some(rBad)?'Fix the roles':'';
+const nSc=n=>`${n} scope${n===1?'':'s'}`;
+const usedN=r=>{if(!F.edit)return 0;const w=F.was.find(w=>w.id===r.id);return w?F.card.groups.filter(g=>g.role===w.name).length:0};
+const rolesRow=()=>`<div class="row"><span class="lab req" id="re-l">Roles</span><div><div id="re"></div><p class="msg" id="re-m" aria-live="polite"></p></div></div>`;
+function reCard(r){
+ const open=F.ropen===r.id,e=F.rtried&&rBad(r),l=ALL.filter(x=>r.sc.has(x)),u=usedN(r),nm=esc(r.name||'role');
+ const ne=F.rtried&&rNameErr(r);
+ const sum=`<div class="rsum">${open?`<button type="button" class="tg tgx" data-act="toggle" data-id="${r.id}" aria-expanded="true" aria-label="Collapse ${nm}"><span class="chev">${I.down}</span></button><div class="field ${ne?'bad':''}"><input id="rn${r.id}" data-name="${r.id}" value="${esc(r.name)}" placeholder="Role name, e.g. STORE_ADMIN" aria-label="Role name" aria-describedby="rn${r.id}-m" aria-invalid="${!!ne}" autocomplete="off" spellcheck="false"></div><span class="rn">`:`<button type="button" class="tg" data-act="toggle" data-id="${r.id}" aria-expanded="false"><span class="chev">${I.down}</span><span class="rnm ${r.name?'':'none'}">${r.name?esc(r.name):'Untitled role'}</span><span class="chips"></span><span class="rn ${e?'err':''}">`}${e&&!open?esc(rBad(r)):nSc(l.length)+(u?`<br>Used by ${plural(u,'group')}`:'')}</span>${open?'':'</button>'}
+  <span class="racts"><button type="button" class="ib" data-act="dup" data-id="${r.id}" data-tip="Duplicate" aria-label="Duplicate ${nm}">${I.copy}</button>${F.roles.length>1?`<button type="button" class="ib" data-act="del" data-id="${r.id}" data-tip="Remove" aria-label="Remove ${nm}">${I.trash}</button>`:''}</span></div>`;
+ if(!open)return `<div class="rcard ${e?'bad':''}" data-id="${r.id}">${sum}</div>`;
+ const se=F.rtried&&rScErr(r),q=F.rq.trim().toLowerCase();
+ const gs=CAT.map(([m,list])=>{const vis=list.filter(x=>!q||(x[0]+' '+x[1]).toLowerCase().includes(q)).filter(x=>!gone.has(x[0])||r.sc.has(x[0])||F.gone.includes(x[0]));if(!vis.length)return'';
+  const live=list.filter(x=>!gone.has(x[0])),n=list.filter(x=>r.sc.has(x[0])).length,all=live.length&&live.every(x=>r.sc.has(x[0])),op=q||F.gOpen.has(m);
+  return `<div class="grp ${op?'open':''}"><div class="gh"><input type="checkbox" data-gall="${m}" ${all?'checked':''} ${n&&!all?'data-ind="1"':''} aria-label="All ${m} scopes"><button type="button" class="tg" data-act="grp" data-m="${m}" aria-expanded="${!!op}">${I.down}<span>${m}</span></button><span class="gc ${n?'has':''}">${n}/${list.length}</span></div>
+   ${op?vis.map(x=>{const g=gone.has(x[0]);return `<label class="sc ${g?'off':''}"><input type="checkbox" data-sc="${x[0]}" ${r.sc.has(x[0])?'checked':''} ${g?'disabled':''}><span><span class="t"><span>${x[0]}</span>${x[2]?'<span class="badge">Data-scoped</span>':''}</span>${g?'<small class="err">No longer available in MDO Platform</small>':`<small>${x[1]}</small>`}</span></label>`}).join(''):''}</div>`}).join('');
+ return `<div class="rcard open ${e?'bad':''}" data-id="${r.id}">${sum}<div class="rin">
+  <p class="msg ${ne?'err':''}" id="rn${r.id}-m">${ne?esc(ne):'Letters become UPPER_SNAKE as you type.'}</p>
+  <div class="pick ${se?'bad':''}"><div class="search">${I.find}<input data-q value="${esc(F.rq)}" placeholder="Search scopes" aria-label="Search scopes" autocomplete="off">${CLR}</div>${gs||'<p class="empty">No matching results</p>'}</div>
+  ${se?`<p class="msg err">${se}</p>`:''}<p class="ds"><span class="badge">Data-scoped</span> ${DS}</p></div></div>`}
+function reDraw(focus){const box=$('#re');if(!box)return;
+ box.innerHTML=`<div class="rlist">${F.roles.map(reCard).join('')}</div><button type="button" class="link addr" data-act="add">${I.plus}Add role</button>`;
+ $$('[data-ind]',box).forEach(c=>c.indeterminate=true);
+ const role=id=>F.roles.find(r=>r.id===+id),edit=()=>{F.api='';alertBox();paint2()};
+ $$('[data-act]',box).forEach(b=>b.onclick=()=>{const a=b.dataset.act,r=role(b.dataset.id);
+  if(a==='add'){const n={id:F.rnext++,name:'',sc:new Set()};F.roles.push(n);F.ropen=n.id;reDraw('rn'+n.id);edit()}
+  if(a==='toggle'){F.ropen=F.ropen===r.id?0:r.id;reDraw(F.ropen?'rn'+r.id:'');if(!F.ropen)$(`#re [data-act=toggle][data-id="${r.id}"]`).focus()}
+  if(a==='del'){const i=F.roles.indexOf(r);F.roles.splice(i,1);if(F.ropen===r.id)F.ropen=0;reDraw();edit();(($$('#re [data-act=toggle]')[Math.max(0,i-1)])||$('#re .addr')).focus()}
+  if(a==='dup'){const b0=(r.name||'ROLE')+'_COPY';let nm=b0,k=2;while(F.roles.some(o=>o.name===nm))nm=b0+'_'+k++;const c={id:F.rnext++,name:nm,sc:new Set(r.sc)};F.roles.splice(F.roles.indexOf(r)+1,0,c);F.ropen=c.id;reDraw('rn'+c.id);edit()}
+  if(a==='grp'){const m=b.dataset.m;F.gOpen.has(m)?F.gOpen.delete(m):F.gOpen.add(m);reDraw();$(`#re [data-act=grp][data-m="${m}"]`)?.focus()}});
+ const open=role(F.ropen);
+ if(open){const ni=$('[data-name]',box),q=$('[data-q]',box);
+  ni.oninput=()=>{const p=ni.selectionStart,v=snake(ni.value);open.name=v;if(ni.value!==v){ni.value=v;ni.setSelectionRange(p,p)}   if(F.rtried){const e=rNameErr(open),m=$('#rn'+open.id+'-m');ni.closest('.field').classList.toggle('bad',!!e);ni.setAttribute('aria-invalid',!!e);m.classList.toggle('err',!!e);m.textContent=e||'Letters become UPPER_SNAKE as you type.';$('.open',box).classList.toggle('bad',!!rBad(open))}edit()};
+  q.oninput=()=>{F.rq=q.value;const at=q.selectionStart;reDraw();const n=$('#re [data-q]');n.focus();n.setSelectionRange(at,at)};q.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+  $$('[data-sc]',box).forEach(c=>c.onchange=()=>{c.checked?open.sc.add(c.dataset.sc):open.sc.delete(c.dataset.sc);reDraw('');edit();$(`#re [data-sc="${c.dataset.sc}"]`)?.focus()});
+  $$('[data-gall]',box).forEach(c=>c.onchange=()=>{const l=CAT.find(x=>x[0]===c.dataset.gall)[1].filter(x=>!gone.has(x[0]));l.forEach(x=>c.checked?open.sc.add(x[0]):open.sc.delete(x[0]));reDraw();edit();$(`#re [data-gall="${c.dataset.gall}"]`)?.focus()})}
+ if(focus){const t=document.getElementById(focus);t?.focus();t?.scrollIntoView({block:'nearest'})}
+ paint2();}
+function reShowErr(){F.rtried=true;const f=F.roles.find(rBad);if(f)F.ropen=f.id;reDraw();
+ const t=f?(rNameErr(f)?$('#rn'+f.id):$('#re [data-q]')):$('#re .addr');t?.focus();(f?$('#re .open'):t)?.scrollIntoView({block:'nearest'})}
 
 function next(){
  if(F.busy)return;
  if(!valid()){const e=errs();Object.keys(e).forEach(k=>F.seen.add(k));if(!F.edit)paint1();paint2();
-  const k=Object.keys(e).find(k=>e[k]),t=k==='sv'||k==='app'?($('#lq')||$('#list .link')):$('#'+k);t?.focus();t?.scrollIntoView({block:'nearest'});return}
- if(F.edit){saveServices();return}
+  const k=Object.keys(e).find(k=>e[k]);if(e.roles)F.rtried=true;if(F.mode==='new'||F.edit)reDraw();
+  if(k==='roles'){reShowErr();return}
+  const t=k==='app'?($('#lq')||$('#list .link')):$('#'+k);t?.focus();t?.scrollIntoView({block:'nearest'});return}
+ if(F.edit){saveRoles();return}
  F.busy=true;F.api='';alertBox();foot();$('#body').inert=true;fired=false;hint();later(1100,respond);}
-const added=()=>[...F.sv].find(s=>!F.was.has(s));
-function loseService(s){once();gone.add(s);F.gone.push(s);F.sv.delete(s);F.qs='';F.load='wait';foot();list();
- F.api=`${s} is no longer available in MDO Platform. Check your services and try again.`;alertBox();later(700,()=>{if(!F)return;F.load='ok';list();document.getElementById('sv-'+s)?.scrollIntoView({block:'nearest'})})}
+/* scopes added since the dialog opened: the ones MDO can reject */
+const addedScope=()=>{const was=new Set(F.edit?F.was.flatMap(r=>r.sc):[]);return F.roles.flatMap(r=>[...r.sc]).find(x=>!was.has(x))};
+function loseScope(x){once();gone.add(x);F.gone.push(x);F.roles.forEach(r=>r.sc.delete(x));F.rq='';
+ const r=F.roles.find(r=>!r.sc.size)||F.roles[0];if(r)F.ropen=r.id;const m=CAT.find(c=>c[1].some(y=>y[0]===x))[0];F.gOpen.add(m);
+ F.api=`${x} is no longer available in MDO Platform. Check your roles and try again.`;alertBox();foot();reDraw();$(`#re [data-sc="${x}"]`)?.closest('.sc')?.scrollIntoView({block:'nearest'})}
 function respond(){
  const o=opt('out'),mdo=isMdo(),n=mdo&&F.mode==='new';F.busy=false;$('#body').inert=false;
  
  if(n){let hit=apps.find(a=>a.code.toLowerCase()===F.code.toLowerCase());
-  if(!hit&&o==='409'){hit={code:F.code,services:[...F.sv],linked:''};apps.push(hit)}
+  if(!hit&&o==='409'){hit={code:F.code,roles:[],linked:''};apps.push(hit)}
   if(hit){once();F.codeApi=hit;foot();paint2();$('#code').focus();return}
-  if(o==='400'){loseService([...F.sv][0]);return}}
+  if(o==='400'){loseScope(addedScope());return}}
  if(mdo&&o==='503'){once();F.api='MDO Platform is unavailable. Your changes are kept, so you can try again later.';alertBox();foot();$('#go').focus({focusVisible:false});return}
  const half=mdo&&o==='half';if(half)once();
- const {name,cb,so,role,secret,mode,code,codeTouched,app,sv}=F,form=structuredClone({name,cb,so,role,secret,mode,code,codeTouched,app,sv});
+ const {name,cb,so,role,secret,mode,code,codeTouched,app,roles,rnext}=F,form=structuredClone({name,cb,so,role,secret,mode,code,codeTouched,app,roles,rnext,ropen:0});
  if(F.redo)cards=cards.filter(c=>c.k!==F.redo);
- const c={k:++uid,form,name:F.name.trim(),role:F.role,st:'run',cb:F.cb.map(v=>v.trim()),so:F.so.map(v=>v.trim()).filter(Boolean),secret:F.secret,groups:[],mdo:mdo?(n?{code:F.code,services:[...F.sv]}:{code:F.app}):null};
+ const c={k:++uid,form,name:F.name.trim(),role:F.role,st:'run',cb:F.cb.map(v=>v.trim()),so:F.so.map(v=>v.trim()).filter(Boolean),secret:F.secret,groups:[],mdo:mdo?(n?{code:F.code,roles:F.roles.map(r=>({name:r.name,sc:ALL.filter(x=>r.sc.has(x))}))}:{code:F.app}):null};
  cards.push(c);query='';closeDlg();page();run(c,half);}
 
 /* ---------- prototype panel ---------- */
 function once(){fired=opt('out');setOpt('out','ok');hint()}
 /* says what still has to be pressed for the chosen failure to show */
 function hint(){const v=opt('out'),C='在 Create Application 按 Create 就會出現。';
- $('#hint').textContent=v==='ok'?({409:'已觸發。換一個 SPA key 再送出就會成功。',400:'已觸發。重選 service 再送出就會成功。',503:'已觸發。再送出一次就會成功。'}[fired]||''):
- F&&!F.edit?(!isMdo()?'Role Source 選 MDO Platform 才會出現。':F.mode==='old'&&v!=='503'&&v!=='half'?'MDO SPA 選 Create a new SPA 才會出現。':F.mode==='new'&&!F.sv.size?'先勾一個 service，再按 Create。':'按 Create 就會出現。'):
- F?(v==='503'?(changed()?'按 Save 就會出現。':'先改一下勾選的 service，再按 Save。'):v==='400'?(added()?'按 Save 就會出現。':'先多勾一個 service，再按 Save。'):C):
+ $('#hint').textContent=v==='ok'?({409:'已觸發。換一個 App key 再送出就會成功。',400:'已觸發。重選 scope 再送出就會成功。',503:'已觸發。再送出一次就會成功。'}[fired]||''):
+ F&&!F.edit?(!isMdo()?'Role Source 選 MDO Platform 才會出現。':F.mode==='old'&&v!=='503'&&v!=='half'?'MDO App 選 Create a new App 才會出現。':F.mode==='new'&&!F.roles.some(r=>r.sc.size)?'先替角色勾一個 scope，再按 Create。':'按 Create 就會出現。'):
+ F?(v==='503'?(changed()?'按 Save 就會出現。':'先改一下角色，再按 Save。'):v==='400'?(addedScope()?'按 Save 就會出現。':'先多勾一個 scope，再按 Save。'):C):
  view?.page==='assign'?(v==='503'?'指派群組後按 Save 就會出現。':C):
- view&&isM(view.c)&&(v==='503'||v==='400')?'打開 Edit Services，改完按 Save 就會出現。':C}
+ view&&isM(view.c)&&spaOf(view.c).custom&&(v==='503'||v==='400')?'打開 Edit Roles，改完按 Save 就會出現。':C}
 /* fills only what is missing, so the next press of Create or Save shows the failure */
 function prep(v){
  if(v==='ok'||F?.busy||$('#ask').innerHTML||view&&!F)return;
- const free=()=>Object.keys(SERVICES0).find(s=>!F.sv.has(s)&&!gone.has(s));
- if(F?.edit){if((v==='503'&&!changed())||(v==='400'&&!added())){const s=free();if(s&&$('.items')){F.sv.add(s);items();paint2();document.getElementById('sv-'+s)?.scrollIntoView({block:'nearest'})}}return}
+ const free=r=>ALL.find(x=>!r.sc.has(x)&&!gone.has(x));
+ if(F?.edit){if((v==='503'&&!changed())||(v==='400'&&!addedScope())){const r=F.roles.find(free);if(r){const x=free(r);r.sc.add(x);F.ropen=r.id;F.gOpen.add(x.split(':')[0]);reDraw();$(`#re [data-sc="${x}"]`)?.closest('.sc')?.scrollIntoView({block:'nearest'})}}return}
  if(!F)openDlg();let n=0;const set=(k,x)=>{F[k]=x;n++};
  if(opt('load')!=='ok'){setOpt('load','ok');set('load','')}
  if(nameErr(F.name))set('name','Dealer Service Portal');
@@ -641,15 +756,15 @@ function prep(v){
  if(!isMdo())set('role','MDO Platform');
  if(F.mode==='old'&&(v==='400'||v==='409'||!F.app))set('mode','new');
  if(F.mode==='new'){F.codeApi=null;const used=x=>apps.some(a=>a.code.toLowerCase()===x.toLowerCase());
-  if(codeErr(F.code)||used(F.code)){const b=toCode(F.name)||'dealer-service-portal';let x=b,i=2;while(used(x))x=b+'-'+i++;set('code',x)}
-  if(!F.sv.size){F.sv.add(free());n++}}
+  if(codeErr(F.code)||used(F.code)){const b=toKey(F.name)||'gac-dealer-service-portal';let x=b,i=2;while(used(x))x=b+'-'+i++;set('code',x)}
+  if(F.roles.some(rBad)||!F.roles.length){set('roles',[{id:1,name:'ADMIN',sc:new Set(['config-bom:order:read','config-bom:parts:read'].filter(x=>!gone.has(x)).concat(gone.has('config-bom:order:read')?[free({sc:new Set()})]:[]))}]);F.rnext=2;F.ropen=0}}
  if(n){F.seen.clear();F.api='';alertBox();draw()}$('#go').focus({focusVisible:false})}
 $$('#proto [name=out]').forEach(r=>r.onchange=()=>{fired=false;prep(r.value);hint()});
 $$('#proto [name=load]').forEach(r=>r.onchange=()=>{if(!F)return;F.load='';if(opt('load')==='off'&&!F.edit&&isMdo()){F.role='None';draw();return}if(onMdo())fetchList();else draw()});
 $('#fill').onclick=()=>{if(F?.busy)return;$('#ask').innerHTML='';if(F?.edit)closeDlg();if(opt('load')==='off')setOpt('load','ok');if(view)nav(null);if(!F)openDlg();
- Object.assign(F,{redo:null,name:'Dealer Service Portal',cb:['https://dealer-service.example.com/api/auth/callback'],so:[''],role:'MDO Platform',codeTouched:false,codeApi:null,code:'dealer-service-portal',api:''});F.seen.clear();alertBox();draw()};
+ Object.assign(F,{redo:null,name:'Dealer Service Portal',cb:['https://dealer-service.example.com/api/auth/callback'],so:[''],role:'MDO Platform',codeTouched:false,codeApi:null,code:'gac-dealer-service-portal',mode:'new',api:'',...reState([{id:1,name:'ADMIN',sc:new Set(['config-bom:order:read','config-bom:parts:read','reservation:read'].filter(x=>!gone.has(x)))},{id:2,name:'VIEWER',sc:new Set(['config-bom:parts:read'].filter(x=>!gone.has(x)))}],3,0)});F.seen.clear();alertBox();draw()};
 $('#reset').onclick=reset;
-$('#demo').onclick=()=>{reset();const c=cards.find(c=>c.name==='MDO Dealer Portal');spaOf(c).services=['config-bom'];go(c,'User Group')};
+$('#demo').onclick=()=>{reset();const c=cards.find(c=>c.name==='MDO Dealer Portal'),a=spaOf(c);a.roles=a.roles.filter(r=>{if(r.name!=='STORE_MANAGER')return true;a.removed[r.name]=r.sc});go(c,'User Group')};
 reset();
 </script>
 </body>
