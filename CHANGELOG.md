@@ -1,0 +1,42 @@
+# CHANGELOG
+
+GAC × MDO Platform prototype 的更新與推送紀錄，最新的在最上面。每次推送都要先在這裡新增一筆，跟著同一次 push 一起推上去。
+
+## 2026-12-23
+
+**新增 CHANGELOG.md**
+- 補上先前三次更新與推送的紀錄。之後每次推送都會同時更新這份檔案。
+
+**推送：** BCT-TPE/gac `main`
+
+## 2026-12-23 · a882d3e
+
+**MDO 角色移到第 2 步，左右分欄編輯**
+- Role Source 和 MDO App 改成卡片；選 MDO Platform 後才顯示「Cannot be changed after creation」，之後再併進黃色警告。
+- Create a new App 的警告只留一句，拿掉 Learn more。
+- 新建 MDO App 時分兩步：第 1 步基本資料，第 2 步角色。兩步的對話框都固定 840px 寬，步驟指示放右上。
+- 第 2 步左側是角色清單，滑過才出現刪除；右側依序是 Role name、Start from template、Scopes，標籤在欄位上方。
+- 範本選單加搜尋，展開高度切齊 footer，選單裡顯示標籤。
+- 補回 demo 的 scope 清單內容：說明、代碼（等寬字體）、Data scope 說明、篩選（All / Read / Write & Admin / Data-scoped / Selected）、Expand all / Collapse all、每個 module 的全選勾選框與「N / M selected」、底部已選數量。
+- 角色名稱、範本、App key、503 等文案改回 demo 原文。
+- General 頁：「App roles」、「No roles defined yet.」，並依 App 類型顯示「Changes are saved to MDO straight away.」或「Roles of an existing MDO App are read-only in GAC.」。
+- Cancel 移到對話框左下；拿掉左下的「N roles, M scopes」。
+- 防呆：目前的角色沒填完名稱或 scope，就不能再新增角色。
+
+**推送：** BCT-TPE/gac `main`（這個 repo 的第一次推送，連同下面兩筆一起推上）
+
+## 2026-12-22 · c435ebd
+
+**改成 MDO App 模式並加入角色編輯**
+- MDO App 分成「使用既有 App」（角色唯讀）和「建立新 App」（App key 以 gac- 開頭，自己定義角色和 scope）。
+- 自建 App 在 General 頁可以 Edit Roles；內建 App 唯讀。
+
+**推送：** yu-bct/GAC_MDO `main`（GitHub Pages：https://yu-bct.github.io/GAC_MDO/）
+
+## 2026-12-18 · bbcc84d
+
+**第一版 demo 頁**
+- Application 新增 Role Source「MDO Platform」，含建立、User Group、General、失敗與重試等流程。
+- 左下角「Prototype 情境」可以切換成功、409、400、503、MDO 建立失敗等情況。
+
+**推送：** yu-bct/GAC_MDO `main`
