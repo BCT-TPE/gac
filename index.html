@@ -127,7 +127,7 @@ tr:hover .del,.del:focus-visible{opacity:1}
 
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.2);display:grid;place-items:center;z-index:10;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.dlg{width:792px;height:auto;max-height:calc(100% - 48px);max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--drop);display:flex;flex-direction:column;animation:up .25s ease-out}
+.dlg{width:840px;height:auto;max-height:calc(100% - 48px);max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--drop);display:flex;flex-direction:column;animation:up .25s ease-out}
 @keyframes up{from{opacity:0;top:8px}}
 .dlg,.ask{position:relative;top:0}
 .dlg .head{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line)}
@@ -192,6 +192,8 @@ input[type=radio]:checked{border-color:var(--blue);box-shadow:inset 0 0 0 2px #f
 .item .ex svg{color:var(--pewter)}.item .ex:is(:hover,:focus-visible) svg{color:var(--blue)}.item .ex:focus-visible{outline-offset:-2px}
 #tip{position:fixed;z-index:17;pointer-events:none;background:#EFEFEF;border:.5px solid var(--silver);border-radius:2px;padding:8px 12px;box-shadow:var(--drop);font-size:12px;line-height:20px;font-weight:500;animation:fade .12s}
 #tip ul.two{display:grid;grid-auto-flow:column;column-gap:24px}
+#tip.rd li{display:flex;justify-content:space-between;gap:16px}#tip.rd b{font-weight:500;color:var(--gray)}#tip.rd span{color:var(--smoke);white-space:nowrap}
+.item .ex.ri{grid-template-columns:auto 16px;white-space:nowrap;color:var(--smoke)}
 .list .empty{padding:32px 16px;margin:auto}
 /* ---------- roles editor (direction A) ---------- */
 #re .rlist{display:flex;flex-direction:column;gap:8px}
@@ -237,6 +239,69 @@ input[type=radio]:checked{border-color:var(--blue);box-shadow:inset 0 0 0 2px #f
 #re .addr{display:flex;margin-top:12px}
 #re .empty{padding:24px 16px;text-align:center}
 .ex.sc2{grid-template-columns:auto;white-space:nowrap}
+/* ---------- create dialog: step 1 option cards ---------- */
+.dlg .row{grid-template-columns:160px minmax(0,1fr)}
+.ocards{display:grid;gap:12px}.ocards.c3{grid-template-columns:repeat(3,1fr)}.ocards.c2{grid-template-columns:repeat(2,1fr)}
+.oc{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;align-content:start;column-gap:8px;padding:10px 12px;border:1px solid var(--silver);border-radius:4px;background:#fff;cursor:pointer}
+.oc:hover{border-color:var(--steel)}.oc:has(input:checked){border-color:var(--blue);background:var(--ice)}
+.oc>span{display:contents}.oc b{font-weight:600}
+.oc small{grid-column:1/-1;display:block;font-size:12px;line-height:16px;color:var(--smoke)}.oc small.lock{display:none;margin-top:4px;color:var(--gray);font-weight:500}.oc input:checked+span small.lock{display:block}
+.dlg .body .msg{line-height:20px}
+.warn{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:8px 12px;background:#FFF5E0;border-radius:2px;font-size:12px;line-height:20px;font-weight:400;color:#7A4A00}
+.warn svg{margin-top:2px;flex:none}.warn b{font-weight:600}.warn .link{font-size:12px;text-decoration:underline}
+.steps{display:flex;align-items:center;gap:12px;margin-left:auto;font-weight:500;color:var(--smoke)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"";width:32px;height:1px;background:var(--silver);margin-right:4px}
+.steps span{width:20px;height:20px;border-radius:50%;border:1px solid var(--pewter);display:grid;place-items:center;font-size:12px;line-height:1}
+.steps .on{color:var(--gray);font-weight:600}.steps .on span{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps .done span{border-color:var(--blue);color:var(--blue)}
+.hsub{margin-left:12px;font-size:14px;font-weight:500;color:var(--smoke)}
+.foot .sum{margin-right:auto;font-size:12px;line-height:16px;font-weight:500;color:var(--smoke)}
+/* ---------- roles: list on the left, the chosen role on the right ---------- */
+.dlg.wide{height:calc(100% - 48px)}
+.body.split{padding:0;overflow:hidden;display:flex}
+#re.split2{flex:1;min-height:0;display:grid;grid-template-columns:184px minmax(0,1fr)}
+#re .side{border-right:1px solid var(--line);overflow-y:auto;padding:16px 0;display:flex;flex-direction:column;align-items:flex-start}
+#re .side h3{padding:0 16px 8px;font-size:12px;line-height:16px;font-weight:500;color:var(--smoke)}
+#re .riw{position:relative;width:100%}
+#re .ritem{display:block;width:100%;padding:10px 48px 10px 13px;text-align:left;border-left:3px solid transparent}
+#re .ritem:hover{background:var(--page)}#re .ritem[aria-current=true]{background:var(--ice);border-left-color:var(--blue)}
+#re .ritem b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#re .ritem b.none{font-weight:500;color:var(--pewter)}
+#re .ritem small{display:block;font-size:12px;line-height:16px;font-weight:500;color:var(--smoke)}#re .ritem.bad small{color:var(--red)}
+#re .rdel{position:absolute;right:16px;top:50%;margin-top:-12px;opacity:0;pointer-events:none}
+#re .riw:hover .rdel,#re .riw:focus-within .rdel{opacity:1;pointer-events:auto}#re .rdel:hover{opacity:.8}
+#re .rdel::after{bottom:auto!important;top:50%;left:auto!important;right:calc(100% + 6px);transform:translateY(-50%)!important}
+#re .side>.addr{margin:8px 16px 0}
+#re .main{overflow-y:auto;padding:20px 24px}
+#re .main .row:last-child{margin-bottom:0}
+#re .main .row{display:flex;flex-direction:column;gap:8px}
+#re .main .pick{margin-top:0}
+#re .tplw{position:relative}
+#re .sel>.field .ph{color:var(--pewter);font-weight:400}
+#re .sel .dn{display:flex;transition:transform .2s}#re .sel>[aria-expanded=true] .dn{transform:rotate(180deg)}
+#re .tpl{position:absolute;left:0;top:44px;z-index:10;width:100%;max-height:360px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:2px;box-shadow:var(--drop)}
+#re .tpl .search{border:0;border-bottom:1px solid var(--line);border-radius:0;height:40px;flex:none;box-shadow:none}#re .tl{flex:1;min-height:0;overflow-y:auto;padding:8px 0}#re .tl .empty{padding:24px 16px;text-align:center}
+#re .tpl h4{padding:8px 16px 4px;font-size:12px;line-height:16px;font-weight:500;color:var(--smoke)}
+#re .tl button{display:block;width:100%;text-align:left;padding:8px 16px;font-weight:400}
+#re .tl button:hover,#re .tl button:focus-visible{background:var(--ice);outline:0}
+#re .tpl b{font-weight:500}#re .tpl .chip{margin-left:6px}
+#re .tpl small{display:block;font-size:12px;line-height:16px;color:var(--smoke);margin-top:2px}
+#re .tpl .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#re .tpl .tag{font-size:12px;line-height:16px;color:var(--smoke);border:1px solid var(--silver);border-radius:2px;padding:1px 4px;white-space:nowrap;margin:0;background:none;font-weight:400}
+#re .undo{font-size:12px;text-decoration:underline}
+#re .gh .mc{font-size:12px;line-height:16px;color:var(--smoke);font-weight:500}
+#re .flt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--silver)}
+#re .chips2{display:flex;flex-wrap:wrap;gap:6px}
+#re .xall,#re .gsel{font-size:12px;line-height:16px;white-space:nowrap}
+#re .gh .tg>span:not(.mc){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#re .gh .mc{white-space:nowrap;flex:none}#re .gh .gc{white-space:nowrap}
+#re .flt button{height:24px !important}
+#re .ssum{padding:8px 16px;border-top:1px solid var(--silver);background:var(--page);font-size:12px;line-height:16px;font-weight:500;color:var(--gray)}#re .ssum.err{color:var(--red)}
+#re .mono,#re .sc small.cd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}#re .sc small.cd{font-size:11px;word-break:break-all}
+#re .flt button{height:24px;padding:0 8px;border:1px solid var(--silver);border-radius:12px;font-size:12px;line-height:22px;font-weight:500;color:var(--gray);background:#fff}
+#re .flt button:hover{border-color:var(--steel)}
+#re .flt button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#re .sc small.cd{color:var(--steel)}
+#re .only{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:500;color:var(--smoke);white-space:nowrap;cursor:pointer}
 
 .empty .link{margin-top:4px}
 .foot2{display:flex;justify-content:space-between;gap:12px}
@@ -292,7 +357,7 @@ input[type=radio]:checked{border-color:var(--blue);box-shadow:inset 0 0 0 2px #f
 <script>
 const APP=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 48" fill="#3B4559"><path fill-rule="evenodd" d="M10.9121 29.0226C10.9121 29.0226 13.6089 27.9217 15.598 26.2841C15.598 26.2841 18.4336 24.0453 18.8915 23.5457C18.8915 23.5457 20.7835 21.8342 21.2137 21.3855C21.2137 21.3855 23.9753 18.6285 26.8016 17.1806C26.8016 17.1806 31.2608 14.345 37.8248 14.4607C37.8248 14.4607 43.3017 14.4607 46.9607 16.5562C46.9607 16.5562 46.054 13.5957 43.1814 10.0014C43.1814 10.0014 40.8269 6.98545 37.242 4.72345C37.242 4.72345 32.9863 1.77221 26.6767 1.11997C26.6767 1.11997 22.236 0.578759 17.7721 1.79534C17.7721 1.79534 12.656 2.9194 8.04875 6.86518C8.04875 6.86518 4.52854 9.77941 2.31742 14.1878C2.31742 14.1878 0.531875 17.8236 0.184943 21.2189C0.184943 21.2189 -0.374776 24.8455 0.453236 28.7589C0.453236 28.7589 2.13701 30.031 5.71273 30.0912C5.71273 30.0912 8.35404 30.1929 10.9167 29.0226H10.9121Z"/><path fill-rule="evenodd" d="M43.1629 28.2358C40.2487 27.491 37.7091 26.6538 31.8575 30.8586C31.8575 30.8586 27.1161 34.0781 23.2443 35.2484C23.2443 35.2484 13.1879 39.3885 1.79004 33.1206C1.79004 33.1206 5.0327 42.0113 15.2464 45.5963C15.2464 45.5963 23.0686 49.0517 31.6679 46.082C31.6679 46.082 38.5417 44.3149 43.2462 38.1395C43.2462 38.1395 45.6099 35.7064 47.0948 31.2333L47.2428 30.7846C46.1928 29.1054 43.1629 28.2404 43.1629 28.2404V28.2358Z"/><path fill-rule="evenodd" d="M47.9718 20.8108C40.0987 16.7818 30.5188 20.3158 25.8652 27.3008V27.347C28.761 25.3626 31.8787 23.9795 35.237 23.1977C39.9923 22.4715 44.2897 24.0072 48.1383 25.9269C48.2401 24.072 48.1614 22.4298 47.9718 20.8062V20.8108Z"/></svg>`;
 /* icons: GAC design system (Figma) */
-const I={
+const I={info:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5" r=".85" fill="currentColor"/></svg>',
  plus:'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.25 13H8.75V8.75H13V7.25H8.75V3H7.25V7.25H3V8.75H7.25V13Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>',
  x:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7A90A5"/><path fill="#fff" d="M15.2079 7.94314C15.4422 7.70883 15.8212 7.70883 16.0555 7.94314C16.2899 8.17745 16.2899 8.55648 16.0555 8.7908L12.847 11.9997L16.0565 15.2088C16.2908 15.4431 16.2908 15.8231 16.0565 16.0574C15.8222 16.2917 15.4422 16.2917 15.2079 16.0574L11.9989 12.848L8.78992 16.0574C8.5556 16.2917 8.1756 16.2917 7.94129 16.0574C7.70698 15.8231 7.70699 15.4431 7.94129 15.2088L11.1508 11.9997L7.94226 8.7908C7.70795 8.55648 7.70795 8.17745 7.94226 7.94314C8.17658 7.70883 8.55561 7.70883 8.78992 7.94314L11.9989 11.1517L15.2079 7.94314Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>',
  down:'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path stroke="currentColor" stroke-width="0.5" d="M4.89066 6.15281C4.68691 5.94906 4.35657 5.94906 4.15281 6.15281C3.94906 6.35657 3.94906 6.68691 4.15281 6.89066L7.63107 10.3689C7.83483 10.5727 8.16517 10.5727 8.36893 10.3689L11.8472 6.89066C12.0509 6.68691 12.0509 6.35657 11.8472 6.15281C11.6434 5.94906 11.3131 5.94906 11.1093 6.15281L8 9.26215L4.89066 6.15281Z"/></svg>',
@@ -338,15 +403,22 @@ const SERVICES0={
  'reservation':['ADMIN','STORE_MANAGER','STORE_STAFF'],
  'scin':['ADMIN','VIEWER'],
  'service-management':['ADMIN','SERVICE_AGENT','SERVICE_MANAGER','VIEWER']};
-/* scopes as in the new MDO build, grouped by module. third value: data-scoped */
-const CAT=[
- ['config-bom',[['config-bom:lead-time:read','Read model lead times',1],['config-bom:order:read','Read configurator orders',1],['config-bom:parts:read','Read BOM parts',0]]],
- ['eop-demand',[['eop-demand:read','Read demand plans',0]]],
- ['eop-scheduling',[['eop-scheduling:read','Read production schedules',1]]],
- ['product-hierarchy',[['product-hierarchy:read','Read product hierarchy',0]]],
- ['reservation',[['reservation:read','Read store reservations',0]]],
- ['service-management',[['service-management:ticket:read','Read service tickets',0]]]];
-const ALL=CAT.flatMap(([,l])=>l.map(x=>x[0]));
+/* scopes from the MDO role-presets demo (12/23): [code,module,display name,module display name,description,data-scoped] */
+const SC=[["config-bom:order:read", "config-bom", "View Store Orders", "Dealer Portal & Config BOM", "View order list and details for assigned stores.", 1], ["config-bom:order:create", "config-bom", "Create Store Orders", "Dealer Portal & Config BOM", "Create new orders in assigned stores.", 1], ["config-bom:order:manage", "config-bom", "Confirm & Manage Orders", "Dealer Portal & Config BOM", "Confirm and update order status in assigned stores.", 1], ["config-bom:order:fulfill", "config-bom", "Fulfill & Deliver Orders", "Dealer Portal & Config BOM", "Mark orders as shipped or delivered in assigned stores.", 1], ["config-bom:order:cancel", "config-bom", "Cancel Store Orders", "Dealer Portal & Config BOM", "Cancel existing orders in assigned stores.", 1], ["config-bom:staff-roles:assign", "config-bom", "Assign Store Staff Roles", "Dealer Portal & Config BOM", "Delegate order permissions to store staff within assigned stores.", 1], ["config-bom:lead-time:read", "config-bom", "View Production Lead Times", "Dealer Portal & Config BOM", "Read model production lead times.", 1], ["config-bom:parts:read", "config-bom", "View Parts Master", "Dealer Portal & Config BOM", "Browse parts master data and part numbers.", 0], ["config-bom:pricing:read", "config-bom", "View Product Pricing", "Dealer Portal & Config BOM", "View bike and option pricing data.", 0], ["eop-demand:read", "eop-demand", "View Demand Forecasts", "EOP — Demand Planning", "Read demand plans and rolling forecasts.", 0], ["eop-demand:write", "eop-demand", "Edit Demand Forecasts", "EOP — Demand Planning", "Create and update demand forecast entries.", 1], ["eop-scheduling:read", "eop-scheduling", "View Production Schedules", "EOP — Production Scheduling", "Read factory production schedules.", 1], ["eop-scheduling:write", "eop-scheduling", "Manage Production Schedules", "EOP — Production Scheduling", "Adjust production schedule slots for assigned factories.", 1], ["eop-flow:read", "eop-flow", "View Approval Workflows", "EOP — Approval Workflow", "View pending and completed EOP sign-off requests.", 0], ["eop-flow:approve", "eop-flow", "Approve EOP Workflows", "EOP — Approval Workflow", "Approve or reject EOP planning submissions.", 0], ["product-hierarchy:read", "product-hierarchy", "View Product Hierarchy", "Product Catalog & Models", "Read product hierarchy and model trees.", 0], ["reservation:read", "reservation", "View Store Reservations", "Retail Reservation", "View customer bike reservations for assigned stores.", 1], ["reservation:write", "reservation", "Manage Store Reservations", "Retail Reservation", "Create and update customer reservations.", 1], ["service-management:ticket:read", "service-management", "View Service Tickets", "Service Management", "Read warranty and after-sales service tickets.", 0], ["service-management:ticket:write", "service-management", "Manage Service Tickets", "Service Management", "Create and resolve after-sales service tickets.", 0], ["finance:invoice:read", "finance", "View Commercial Invoices", "Finance & Commercial", "View commercial invoice records and billing status.", 1], ["quality-report:read", "quality-report", "View Quality Reports", "Quality Reports", "Read factory and supplier quality inspection reports.", 0], ["supplier-quotation:read", "supplier-quotation", "View Supplier Quotations", "Supplier Quotations", "View supplier RFQ quotes and price breakdowns.", 1]];
+/* CAT: [module, module display name, [[code, description, data-scoped, display name]]], sorted by display names like the demo */
+const CAT=[];SC.forEach(([c,m,dn,md,de,ds])=>{let g=CAT.find(x=>x[0]===m);if(!g){g=[m,md,[]];CAT.push(g)}g[2].push([c,de,ds,dn])});
+CAT.sort((a,b)=>a[1].localeCompare(b[1]));CAT.forEach(g=>g[2].sort((a,b)=>a[3].localeCompare(b[3])));
+const DN=Object.fromEntries(SC.map(x=>[x[0],x[2]]));
+/* role templates from MDO (demo data) */
+const TPL=[
+ {cat:'Dealer Portal',label:'Store Viewer',tags:['Read-only', 'Store-scoped'],desc:'Read-only access to store orders, lead times, parts, and pricing for assigned stores.',role:'DEALER_VIEWER',sc:['config-bom:order:read','config-bom:lead-time:read','config-bom:parts:read','config-bom:pricing:read']},
+ {cat:'Dealer Portal',label:'Store Manager',tags:['Write', 'Store-scoped', 'Delegation'],desc:'Full order management and store staff role delegation within assigned stores.',role:'DEALER_ADMIN',sc:['config-bom:order:read','config-bom:order:create','config-bom:order:manage','config-bom:order:fulfill','config-bom:order:cancel','config-bom:staff-roles:assign','config-bom:lead-time:read','config-bom:parts:read','config-bom:pricing:read']},
+ {cat:'Dealer Portal',label:'Service & Reservations Operator',tags:['Write', 'Store-scoped'],desc:'View and manage retail store reservations and after-sales service tickets.',role:'STORE_SERVICE_OPS',sc:['reservation:read','reservation:write','service-management:ticket:read','service-management:ticket:write']},
+ {cat:'EOP / Supply Chain Planning',label:'EOP Demand & Scheduling Planner',tags:['Write', 'Data-scoped'],desc:'Edit demand forecasts, manage factory production schedules, and view product hierarchy.',role:'EOP_PLANNER',sc:['eop-demand:read','eop-demand:write','eop-scheduling:read','eop-scheduling:write','product-hierarchy:read']},
+ {cat:'EOP / Supply Chain Planning',label:'EOP Sign-Off Reviewer',tags:['Approval'],desc:'Review demand plans and approve or reject EOP workflow submissions.',role:'EOP_APPROVER',sc:['eop-demand:read','eop-scheduling:read','eop-flow:read','eop-flow:approve']},
+ {cat:'Finance & Quality',label:'Commercial & Quality Auditor',tags:['Read-only', 'Data-scoped'],desc:'Read-only visibility into commercial invoices, quality reports, and supplier quotations.',role:'COMMERCIAL_AUDITOR',sc:['finance:invoice:read','quality-report:read','supplier-quotation:read']}
+];
+const ALL=CAT.flatMap(g=>g[2].map(x=>x[0]));
 const DS='What the user sees depends on the account’s Store / GSC / Factory / Supplier attributes.';
 /* Built-in Apps: roles are made in MDO and only read here */
 const builtIn=sv=>[...new Set(sv.flatMap(s=>SERVICES0[s]))].map(name=>({name,sc:ALL.filter(x=>sv.some(s=>x.startsWith(s+':')&&SERVICES0[s].includes(name)))}));
@@ -417,7 +489,7 @@ function general(c){
  $('#tab').innerHTML=f('Callback URL',c.cb)+(c.so.length?f('Sign-out URL',c.so):'')+f('Cognito App Client ID',c.id)+(c.secret?f('Cognito App Client Secret','••••••••••••••••••••••••'):'')+
  (isM(c)?`<div class="row"><span class="lab">Role Source</span><div><div class="field">MDO Platform</div></div></div>
  <div class="row"><span class="lab">MDO App</span><div><div class="field">${esc(a.code)}</div><p class="msg">${a.custom?'Custom App. Cannot be changed after creation.':'Built-in App. Its roles are managed in MDO Platform.'}</p></div></div>
- <div class="row"><span class="lab">Roles</span><div>${a.roles.length?`<ul class="svs">${a.roles.map(r=>`<li class="item"><div class="l"><span class="nm">${esc(r.name)}</span>${scopesBtn(r)}</div></li>`).join('')}</ul>`:'<p style="margin-bottom:12px;font-weight:500">No roles</p>'}${a.custom?`<button class="link" id="edit">${I.pen}Edit Roles</button>`:''}</div></div>`
+ <div class="row"><span class="lab">App roles</span><div>${a.roles.length?`<ul class="svs">${a.roles.map(r=>`<li class="item"><div class="l"><span class="nm">${esc(r.name)}</span>${scopesBtn(r)}</div></li>`).join('')}</ul>`:'<p style="margin-bottom:12px;font-weight:500">No roles defined yet.</p>'}<p class="msg" style="margin-bottom:8px">${a.custom?'Changes are saved to MDO straight away.':'Roles of an existing MDO App are read-only in GAC.'}</p>${a.custom?`<button class="link" id="edit">${I.pen}Edit Roles</button>`:''}</div></div>`
  :f('Role Source',c.role));
  if($('#edit'))$('#edit').onclick=()=>editRoles(c);}
 function editRoles(c,back=[]){
@@ -434,7 +506,7 @@ async function saveRoles(){
  F.busy=true;F.api='';alertBox();foot();$('#body').inert=true;
  later(900,()=>{if(!F)return;F.busy=false;$('#body').inert=false;
   if(opt('out')==='400'&&addedScope()){loseScope(addedScope());return}
-  if(opt('out')==='503'){once();F.api='MDO Platform is unavailable. Your changes are kept, so you can try again later.';alertBox();foot();$('#go').focus({focusVisible:false});return}
+  if(opt('out')==='503'){once();F.api='MDO Platform is unavailable or not up to date. Your changes are kept, so you can try again later.';alertBox();foot();$('#go').focus({focusVisible:false});return}
   F.was.forEach(w=>{if(!now.some(r=>r.id===w.id))a.removed[w.name]=w.sc});now.forEach(r=>delete a.removed[r.name]);
   c.groups.forEach(g=>{if(ren[g.role])g.role=ren[g.role]});
   a.roles=now.map(({name,sc})=>({name,sc}));closeDlg();page();
@@ -482,7 +554,7 @@ function assignPage(){
  $('.back').onclick=leave;$('#gq').oninput=e=>{view.q=e.target.value;view.sel.clear();arows(c,l)};
  $('#save').onclick=()=>{closeRoles();const me=view;$('#main').inert=true;$('#save').disabled=true;
   later(500,()=>{$('#main').inert=false;if(view!==me)return;
-   if(isM(c)&&opt('out')==='503'){once();$('#save').disabled=false;say('MDO Platform is unavailable. Your changes are kept, so you can try again later.',{bad:true});return}
+   if(isM(c)&&opt('out')==='503'){once();$('#save').disabled=false;say('MDO Platform is unavailable or not up to date. Your changes are kept, so you can try again later.',{bad:true});return}
    const p=l.filter(g=>g.on);c.groups.push(...p.map(g=>({name:g.name,role:g.role,at:Date.now()})));nav({c,tab:'User Group'});say(p.length>1?'The groups have been successfully assigned.':`${p[0].name} has been successfully assigned.`)})};
  $('#main').classList.add('asgp');arows(c,l);}
 function arows(c,l,focus){
@@ -520,8 +592,9 @@ function pickRole(b,c,now,done){
 
 /* ---------- roles tooltip ---------- */
 function tip(b){$('#tip')?.remove();$$('[aria-describedby=tip]').forEach(x=>x.removeAttribute('aria-describedby'));if(!b)return;
- const r=b.dataset.list.split('|').filter(Boolean),two=r.length>7,t=document.createElement('div');t.id='tip';t.role='tooltip';
- t.innerHTML=`<ul ${two?`class="two" style="grid-template-rows:repeat(${Math.ceil(r.length/2)},auto)"`:''}>${r.map(x=>`<li>${x}</li>`).join('')}</ul>`;document.body.append(t);b.setAttribute('aria-describedby','tip');
+ const t=document.createElement('div');t.id='tip';t.role='tooltip';
+ if(b.dataset.app){const a=apps.find(x=>x.code===b.dataset.app);t.className='rd';const two=a.roles.length>7;t.innerHTML=`<ul ${two?`class="two" style="grid-template-rows:repeat(${Math.ceil(a.roles.length/2)},auto)"`:''}>${a.roles.map(r=>`<li><b>${esc(r.name)}</b><span>${plural(r.sc.length,'scope')}</span></li>`).join('')}</ul>`}
+ else{const r=b.dataset.list.split('|').filter(Boolean),two=r.length>7;t.innerHTML=`<ul ${two?`class="two" style="grid-template-rows:repeat(${Math.ceil(r.length/2)},auto)"`:''}>${r.map(x=>`<li>${esc(DN[x]||x)}</li>`).join('')}</ul>`}document.body.append(t);b.setAttribute('aria-describedby','tip');
  const a=b.getBoundingClientRect(),h=t.offsetHeight,up=a.top-h+2;t.style.left=Math.max(8,a.right-t.offsetWidth-8)+'px';t.style.top=(up>8?up:a.bottom-2)+'px'}
 document.addEventListener('mousemove',e=>{const b=e.target.closest?.('.ex');if(b?b.getAttribute('aria-describedby')!=='tip':$('#tip'))tip(b)});
 document.addEventListener('focusin',e=>e.target.matches('.ex:focus-visible')&&tip(e.target));
@@ -555,9 +628,9 @@ const toKey=n=>{const b=toCode(n).replace(/_/g,'-').replace(/^gac-/,'');return b
 const isMdo=()=>F.role==='MDO Platform';
 
 function openDlg(){
- F={name:'',cb:[''],so:[''],role:'None',secret:false,mode:'new',code:'',codeTouched:false,app:'',...reState([{id:1,name:'',sc:new Set()}],2,1),qa:'',seen:new Set(),busy:false,load:'',api:'',codeApi:null,gone:[]};shell('Create Application');}
+ F={step:1,name:'',cb:[''],so:[''],role:'None',secret:false,mode:'new',code:'',codeTouched:false,app:'',...reState([{id:1,name:'',sc:new Set()}],2,1),qa:'',seen:new Set(),busy:false,load:'',api:'',codeApi:null,gone:[]};shell('Create Application');}
 function shell(title){const back=document.activeElement?.id;F.back=back;
- $('#modal').innerHTML=`<div class="mask"><form class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" novalidate><div class="head"><h2 id="dt" tabindex="-1">${title}</h2></div><div class="body" id="body"></div><div class="foot" id="foot"></div></form></div>`;
+ $('#modal').innerHTML=`<div class="mask"><form class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" novalidate><div class="head"><h2 id="dt" tabindex="-1">${title}${F.edit?`<span class="hsub">${esc(F.spa.code)}</span>`:''}</h2><ol class="steps" id="steps" hidden><li data-s="1"><span>1</span>Basic info</li><li data-s="2"><span>2</span>Roles</li></ol></div><div class="body" id="body"></div><div class="foot" id="foot"></div></form></div>`;
  const d=$('.dlg');d.onsubmit=e=>{e.preventDefault();next()};
  d.onkeydown=e=>{if(e.key!=='Tab')return;if($('#ask').innerHTML)return;const f=$$('button,input',d).filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
   if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement===$('#dt'))){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}};
@@ -565,8 +638,12 @@ function shell(title){const back=document.activeElement?.id;F.back=back;
 function closeDlg(){tip();const b=F?.back;F=null;alertBox();hint();$('#modal').innerHTML='';(b&&document.getElementById(b)||$('#new'))?.focus({focusVisible:false})}
 
 const onMdo=()=>F.edit||isMdo();
-function draw(){$('#body').innerHTML=F.edit?editBody():form();$('#body').scrollTop=0;if(!F.edit)bind1();if(onMdo())bind2();foot();fit();if(F.edit&&F.ropen)setTimeout(()=>F&&$('#re .open')?.scrollIntoView({block:'nearest'}),0)}
-function drawMdo(move){$('#mdo').innerHTML=isMdo()?mdoPart():'';if(isMdo())bind2();foot();fit();
+const split=()=>F.edit||F.step===2;
+const wantsRoles=()=>!F.edit&&isMdo()&&F.mode==='new';
+function head(){const st=$('#steps');if(!st)return;st.hidden=!wantsRoles();$$('li',st).forEach(l=>l.className=+l.dataset.s===F.step?'on':+l.dataset.s<F.step?'done':'');foot()}
+function draw(){const sp=split();$('.dlg').classList.toggle('wide',sp);$('#body').classList.toggle('split',sp);
+ $('#body').innerHTML=sp?editBody():form();$('#body').scrollTop=0;if(sp)reDraw();else{bind1();if(isMdo())bind2()}head();fit()}
+function drawMdo(move){$('#mdo').innerHTML=isMdo()?mdoPart():'';if(isMdo())bind2();head();fit();
  if(move&&isMdo())setTimeout(()=>$('#mdo')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),270)}
 /* height follows the content. keep: a message came or went, so the top edge (and the field being typed in) stays put */
 /* CSS sizes the dialog now: height follows content, capped at viewport - 48px */
@@ -576,9 +653,11 @@ function fit(keep){return;const d=$('.dlg');if(!d||F.edit)return;const first=!d.
  if(first){d.offsetHeight;s.transition=''}}
 addEventListener('resize',()=>F&&fit());
 function foot(){
- const dis=F.busy||(F.edit&&!changed());
- $('#foot').innerHTML=`<span class="sp"></span><button type="button" class="link" id="cancel" ${F.busy?'disabled':''}>Cancel</button><button class="btn" id="go" ${dis?'disabled':''}>${F.busy?`${I.spin}${F.edit?'Saving':'Creating'}`:F.edit?'Save':'Create'}</button>`;
- $('#cancel').onclick=closeDlg;}
+ const dis=F.busy||(F.edit&&!changed()),sp=split(),nx=wantsRoles()&&F.step===1;
+ const cx=`<button type="button" class="link" id="cancel" ${F.busy?'disabled':''}>Cancel</button>`;
+ $('#foot').innerHTML=`${cx}<span class="sp"></span>${F.step===2&&!F.edit?`<button type="button" class="link" id="back" ${F.busy?'disabled':''}>Back</button>`:''}<button class="btn" id="go" ${dis?'disabled':''}>${F.busy?`${I.spin}${F.edit?'Saving':'Creating'}`:F.edit?'Save':nx?'Next':'Create'}</button>`;
+ $('#cancel').onclick=closeDlg;if($('#back'))$('#back').onclick=()=>{F.step=1;F.tpl=0;draw();$('#go').focus({focusVisible:false})};sum()}
+function sum(){const e=$('#sum');if(e&&F.roles)e.textContent=`${plural(F.roles.length,'role')}, ${nSc(F.roles.reduce((a,r)=>a+r.sc.size,0))}`}
 function refreshBtn(){const b=$('#go');if(b&&!F.busy)b.disabled=F.edit&&!changed();hint()}
 const sig=l=>JSON.stringify(l.map(r=>[r.id,r.name,ALL.filter(x=>r.sc.has?r.sc.has(x):r.sc.includes(x))]));
 const changed=()=>sig(F.roles)!==sig(F.was);
@@ -593,7 +672,7 @@ const urlRow=(k,v,i,n)=>`<div class="url"><div class="field"><input id="${k+i}" 
 function form(){return `<div class="step"><div class="row"><label class="lab req" for="name">Application Name</label><div><div class="field"><input id="name" autocomplete="off" placeholder="Enter Application Name" aria-describedby="name-m" value="${esc(F.name)}"></div><p class="msg" id="name-m"></p></div></div>
  <div class="row"><span class="lab req">Callback URL</span><div>${F.cb.map((v,i)=>urlRow('cb',v,i,'Callback URL')).join('')}<button type="button" class="link" data-add="cb">${I.plus}Add</button></div></div>
  <div class="row"><span class="lab">Sign-out URL</span><div>${F.so.map((v,i)=>urlRow('so',v,i,'Sign-out URL')).join('')}<button type="button" class="link" data-add="so">${I.plus}Add</button></div></div>
- <div class="row"><span class="lab req" id="role-l">Role Source</span><div><div class="sel"><button type="button" class="field" id="role" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="role-p" aria-labelledby="role-l role-v" aria-describedby="role-m"><span id="role-v">${F.role}</span>${I.down}</button><ul class="pop" id="role-p" role="listbox" aria-labelledby="role-l" hidden>${roles().map(([n,t],i)=>`<li role="option" id="ro${i}" data-v="${n}" aria-selected="${n===F.role}">${n}<small>${t}</small></li>`).join('')}</ul></div><p class="msg" id="role-m">Role Source cannot be changed after creation.</p></div></div>
+ <div class="row"><span class="lab req" id="role-l">Role Source</span><div><div class="ocards c${roles().length}" role="radiogroup" aria-labelledby="role-l">${roles().map(([n,t])=>`<label class="oc"><input type="radio" name="src" value="${n}" ${n===F.role?'checked':''}><span><b>${n}</b><small>${t}</small></span></label>`).join('')}</div></div></div>
  <div id="mdo">${isMdo()?mdoPart():''}</div>
  <div class="row flat"><label class="lab req" for="secret">Enable Client Secret</label><div><input type="checkbox" role="switch" class="sw" id="secret" ${F.secret?'checked':''}></div></div></div>`}
 function show(id,e,count=''){const i=$('#'+id),m=$('#'+id+'-m');if(!i||!m)return;const on=e&&F.seen.has(id);i.closest('.field').classList.toggle('bad',!!on);i.setAttribute('aria-invalid',!!on);m.classList.toggle('err',!!on);m.textContent=on?e:count}
@@ -610,27 +689,20 @@ function bind1(){
  $$('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;F[k].push('');redraw(k+(F[k].length-1))});
  $$('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm,i=+b.dataset.i,s=F[k].map((_,j)=>F.seen.has(k+j));s.splice(i,1);F[k].splice(i,1);F[k].concat('').forEach((_,j)=>s[j]?F.seen.add(k+j):F.seen.delete(k+j));redraw(k+Math.max(0,i-1))});
  $('#secret').onchange=e=>F.secret=e.target.checked;
- const b=$('#role'),p=$('#role-p'),li=$$('li',p);let cur=0;
- const mark=i=>{cur=(i+li.length)%li.length;li.forEach((x,j)=>x.classList.toggle('on',j===cur));b.setAttribute('aria-activedescendant','ro'+cur)};
- const place=()=>{const a=b.getBoundingClientRect(),h=p.offsetHeight;p.style.left=a.left+'px';p.style.width=a.width+'px';p.style.top=(a.bottom+6+h>innerHeight?a.top-6-h:a.bottom+6)+'px'};
- const tog=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o);if(o){mark(roles().findIndex(r=>r[0]===F.role));place()}else b.removeAttribute('aria-activedescendant')};
- const pick=i=>{const was=F.role;F.role=roles()[i][0];$('#role-v').textContent=F.role;li.forEach((x,j)=>x.setAttribute('aria-selected',j===i));tog(false);if(F.role!==was){F.api='';alertBox();drawMdo(true)}};
- $('#body').onscroll=()=>{if(!p.hidden)place()};b.onclick=()=>tog(p.hidden);b.onblur=()=>tog(false);
- b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();p.hidden?tog(true):mark(cur+(e.key==='ArrowDown'?1:-1))}else if(!p.hidden&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(cur)}else if(e.key==='Escape')tog(false)};
- li.forEach((x,i)=>{x.onmousedown=e=>e.preventDefault();x.onmouseenter=()=>mark(i);x.onclick=()=>pick(i)});
+ $$('[name=src]').forEach(r=>r.onchange=()=>{const was=F.role;F.role=r.value;if(F.role!==was){F.api='';alertBox();drawMdo(true);head()}});
  paint1();}
 
-function editBody(){return `<div class="step"><div class="row"><span class="lab">MDO App</span><span style="font-weight:500">${esc(F.spa.code)}</span></div>${rolesRow()}</div>`}
-function mdoPart(){const n=F.mode==='new',card=(v,t)=>`<label><input type="radio" name="mode" value="${v}" ${F.mode===v?'checked':''}>${t}</label>`;
- return `<div class="row"><span class="lab req" id="mode-l">MDO App</span><div><div class="radios" role="radiogroup" aria-labelledby="mode-l">${card('new','Create a new App')}${card('old','Use an existing App')}</div>${n?'<p class="msg">Custom Apps can’t use delegation or platform scopes.</p>':''}</div></div>
- ${n?`<div class="row"><label class="lab req" for="code">App key</label><div><div class="field"><input id="code" autocomplete="off" spellcheck="false" placeholder="Enter App key" aria-describedby="code-m" value="${esc(F.code)}"></div><p class="msg" id="code-m"></p></div></div>${rolesRow()}`
+function editBody(){return '<div id="re" class="split2"></div>'}
+function mdoPart(){const n=F.mode==='new',card=(v,t,d)=>`<label class="oc"><input type="radio" name="mode" value="${v}" ${F.mode===v?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`;
+ return `<div class="row"><span class="lab req" id="mode-l">MDO App</span><div><div class="ocards c2" role="radiogroup" aria-labelledby="mode-l">${card('old','Use an existing App','Roles are managed in MDO')}${card('new','Create a new App','Define your own roles')}</div>${n?`<p class="warn"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#B26A00" d="M8 1.5 15 14H1zM7.3 6v4h1.4V6zm0 5.2v1.4h1.4v-1.4z"/></svg><span><b>Check account attributes before assigning groups.</b> Accounts without GSC, Factory or Supplier get headquarters-level access. Role Source cannot be changed after creation.</span></p>`:''}</div></div>
+ ${n?`<div class="row"><label class="lab req" for="code">App key</label><div><div class="field"><input id="code" autocomplete="off" spellcheck="false" placeholder="Enter App key" aria-describedby="code-m" value="${esc(F.code)}"></div><p class="msg" id="code-m"></p></div></div>`
  :`<div class="row"><span class="lab req" id="list-l">Existing App</span><div><div class="list" id="list"></div><p class="msg" id="list-m" aria-live="polite"></p></div></div>`}`}
 function bind2(){
- $$('[name=mode]').forEach(r=>r.onchange=()=>{F.mode=r.value;F.api='';alertBox();drawMdo();$('#mdo').style.animation='none';$(`[name=mode][value=${F.mode}]`).focus()});
+ $$('[name=mode]').forEach(r=>r.onchange=()=>{F.mode=r.value;F.api='';alertBox();drawMdo();head();$('#mdo').style.animation='none';$(`[name=mode][value=${F.mode}]`).focus()});
  const c=$('#code');if(c){c.oninput=()=>{F.code=c.value.trim();F.codeTouched=true;F.codeApi=null;F.seen.add('code');paint2()};c.onblur=()=>{if(!F||taken())return;F.seen.add('code');paint2()}}
- if(F.mode==='new'||F.edit){reDraw();if(!F.edit&&!F.load)F.load='ok';return}
+ if(F.mode==='new'||F.edit){if(F.edit)reDraw();else paint2();if(!F.edit&&!F.load)F.load='ok';return}
  if(!F.load)fetchList();else list();}
-function fetchList(){F.load='wait';if(F.mode==='new'||F.edit){F.load='ok';reDraw();return}list();if(opt('load')==='slow')return;later(700,()=>{if(!F||opt('load')==='slow')return;F.load=opt('load')==='off'?'err':opt('load');list()})}
+function fetchList(){F.load='wait';if(F.mode==='new'||F.edit){F.load='ok';if(F.edit)reDraw();else paint2();return}list();if(opt('load')==='slow')return;later(700,()=>{if(!F||opt('load')==='slow')return;F.load=opt('load')==='off'?'err':opt('load');list()})}
 function list(){
  const L=$('#list');if(!L)return;const n=false,w='Apps',k='qa';
  if(F.load==='wait')L.innerHTML=`<div style="padding:12px 16px" aria-busy="true"><span class="sr">Loading ${w}</span>${'<div class="sk" style="height:20px;margin-bottom:16px"></div>'.repeat(n?5:7)}</div>`;
@@ -643,13 +715,13 @@ function items(){
  const u=$('.items');if(!u)return;const q=F.qa.trim().toLowerCase(),keep=document.activeElement?.id,top=u.scrollTop;
  {const rank=a=>a.linked?2:a.roles.length?0:1,rn=a=>a.roles.map(r=>r.name).join(', ');
   const m=apps.filter(a=>(a.code+' '+rn(a)).toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b)||a.code.localeCompare(b.code));
-  u.innerHTML=m.map(a=>`<li class="item ${a.linked?'off':''}"><label><input type="radio" name="app" id="ap-${a.code}" value="${esc(a.code)}" ${F.app===a.code?'checked':''} ${a.linked?'disabled':''}><span><span class="nm">${esc(a.code)}</span><small>${a.linked?'Linked to '+esc(a.linked):rn(a)||'No roles'}</small></span></label></li>`).join('');
+  u.innerHTML=m.map(a=>`<li class="item ${a.linked?'off':''}"><div class="l"><label><input type="radio" name="app" id="ap-${a.code}" value="${esc(a.code)}" ${F.app===a.code?'checked':''} ${a.linked?'disabled':''}><span><span class="nm">${esc(a.code)}</span>${a.linked?`<small>Linked to ${esc(a.linked)}</small>`:a.roles.length?'':'<small>No roles</small>'}</span></label>${a.roles.length?`<button type="button" class="ex ri" data-app="${esc(a.code)}" aria-label="${esc(a.code)}, ${plural(a.roles.length,'role')}">${plural(a.roles.length,'role')}${I.info}</button>`:''}</div></li>`).join('');
   $$('input',u).forEach(i=>i.onchange=()=>{F.app=i.value;F.seen.add('app');F.api='';alertBox();paint2()});}
  if(!u.innerHTML)u.innerHTML='<li class="empty">No matching results</li>';
  u.scrollTop=top;if(keep&&/^ap-/.test(keep))document.getElementById(keep)?.focus();}
 function paint2(){
  if(F.mode==='new'||F.edit){
-  if(!F.edit&&$('#code')){const e=errs2();show('code',e.code==='api'?'':e.code,(F.name.trim()&&!F.code?'Enter an App key. ':'')+'Starts with “gac-”. Cannot be changed after creation.');
+  if(!F.edit&&$('#code')){const e=errs2();show('code',e.code==='api'?'':e.code,(F.name.trim()&&!F.code?'Enter an App key. ':'')+'Starts with "gac-", then a letter or digit, then letters, digits, _ and -, up to 80 characters. Cannot be changed after creation.');
    const T=taken();if(T&&!codeErr(F.code)){const i=$('#code');i.closest('.field').classList.add('bad');i.setAttribute('aria-invalid',true);const x=$('#code-m');x.classList.add('err');
     x.innerHTML=T.linked?`This App key is already used by ${esc(T.linked)}.`:'This App key already exists.<button type="button" class="link">Use the existing App</button>';
     const b=$('.link',x);if(b)b.onclick=()=>{F.mode='old';F.app=T.code;F.codeApi=null;F.codeTouched=false;F.code=toKey(F.name);F.qa='';F.load='';drawMdo();$('#mdo').style.animation='none';later(800,()=>{const r=document.getElementById('ap-'+F.app);r?.focus();r?.scrollIntoView({block:'nearest'})})}}}
@@ -662,72 +734,102 @@ function paint2(){
  refreshBtn();fit(true);}
 
 /* ---------- roles editor (direction A) ---------- */
-function reState(roles,rnext,ropen){return{roles,rnext,ropen,rq:'',gOpen:new Set(['config-bom']),rtried:false}}
+function reState(roles,rnext,ropen){return{roles,rnext,ropen,rq:'',gOpen:new Map(),flt:'all',tpl:0,rtried:false}}
 const snake=v=>v.toUpperCase().replace(/[\s\-.]+/g,'_').replace(/[^A-Z0-9_]/g,'');
-const rNameErr=r=>!r.name?'Role name is required':!/^[A-Z]/.test(r.name)?'Start with a letter A–Z':r.name.length>50?'50/50':F.roles.some(o=>o!==r&&o.name===r.name)?'Another role already uses this name':'';
-const rScErr=r=>r.sc.size?'':'Select at least one scope';
+const rNameErr=r=>!r.name?'Role name is required':!/^[A-Z][A-Z0-9_]*$/.test(r.name)?'Use UPPER_SNAKE format: start with A–Z, then only A–Z, 0–9, and _.':r.name.length>80?'80/80':F.roles.some(o=>o!==r&&o.name===r.name)?'Role names must be unique within this App.':'';
+const rScErr=r=>r.sc.size?'':'Pick at least one scope for this role.';
 const rBad=r=>rNameErr(r)||rScErr(r);
 const rolesErr=()=>!F.roles.length?'Add at least one role':F.roles.some(rBad)?'Fix the roles':'';
 const nSc=n=>`${n} scope${n===1?'':'s'}`;
 const usedN=r=>{if(!F.edit)return 0;const w=F.was.find(w=>w.id===r.id);return w?F.card.groups.filter(g=>g.role===w.name).length:0};
 const rolesRow=()=>`<div class="row"><span class="lab req" id="re-l">Roles</span><div><div id="re"></div><p class="msg" id="re-m" aria-live="polite"></p></div></div>`;
-function reCard(r){
- const open=F.ropen===r.id,e=F.rtried&&rBad(r),l=ALL.filter(x=>r.sc.has(x)),u=usedN(r),nm=esc(r.name||'role');
- const ne=F.rtried&&rNameErr(r);
- const sum=`<div class="rsum">${open?`<button type="button" class="tg tgx" data-act="toggle" data-id="${r.id}" aria-expanded="true" aria-label="Collapse ${nm}"><span class="chev">${I.down}</span></button><div class="field ${ne?'bad':''}"><input id="rn${r.id}" data-name="${r.id}" value="${esc(r.name)}" placeholder="Role name, e.g. STORE_ADMIN" aria-label="Role name" aria-describedby="rn${r.id}-m" aria-invalid="${!!ne}" autocomplete="off" spellcheck="false"></div><span class="rn">`:`<button type="button" class="tg" data-act="toggle" data-id="${r.id}" aria-expanded="false"><span class="chev">${I.down}</span><span class="rnm ${r.name?'':'none'}">${r.name?esc(r.name):'Untitled role'}</span><span class="chips"></span><span class="rn ${e?'err':''}">`}${e&&!open?esc(rBad(r)):nSc(l.length)+(u?`<br>Used by ${plural(u,'group')}`:'')}</span>${open?'':'</button>'}
-  <span class="racts"><button type="button" class="ib" data-act="dup" data-id="${r.id}" data-tip="Duplicate" aria-label="Duplicate ${nm}">${I.copy}</button>${F.roles.length>1?`<button type="button" class="ib" data-act="del" data-id="${r.id}" data-tip="Remove" aria-label="Remove ${nm}">${I.trash}</button>`:''}</span></div>`;
- if(!open)return `<div class="rcard ${e?'bad':''}" data-id="${r.id}">${sum}</div>`;
- const se=F.rtried&&rScErr(r),q=F.rq.trim().toLowerCase();
- const gs=CAT.map(([m,list])=>{const vis=list.filter(x=>!q||(x[0]+' '+x[1]).toLowerCase().includes(q)).filter(x=>!gone.has(x[0])||r.sc.has(x[0])||F.gone.includes(x[0]));if(!vis.length)return'';
-  const live=list.filter(x=>!gone.has(x[0])),n=list.filter(x=>r.sc.has(x[0])).length,all=live.length&&live.every(x=>r.sc.has(x[0])),op=q||F.gOpen.has(m);
-  return `<div class="grp ${op?'open':''}"><div class="gh"><input type="checkbox" data-gall="${m}" ${all?'checked':''} ${n&&!all?'data-ind="1"':''} aria-label="All ${m} scopes"><button type="button" class="tg" data-act="grp" data-m="${m}" aria-expanded="${!!op}">${I.down}<span>${m}</span></button><span class="gc ${n?'has':''}">${n}/${list.length}</span></div>
-   ${op?vis.map(x=>{const g=gone.has(x[0]);return `<label class="sc ${g?'off':''}"><input type="checkbox" data-sc="${x[0]}" ${r.sc.has(x[0])?'checked':''} ${g?'disabled':''}><span><span class="t"><span>${x[0]}</span>${x[2]?'<span class="badge">Data-scoped</span>':''}</span>${g?'<small class="err">No longer available in MDO Platform</small>':`<small>${x[1]}</small>`}</span></label>`}).join(''):''}</div>`}).join('');
- return `<div class="rcard open ${e?'bad':''}" data-id="${r.id}">${sum}<div class="rin">
-  <p class="msg ${ne?'err':''}" id="rn${r.id}-m">${ne?esc(ne):'Letters become UPPER_SNAKE as you type.'}</p>
-  <div class="pick ${se?'bad':''}"><div class="search">${I.find}<input data-q value="${esc(F.rq)}" placeholder="Search scopes" aria-label="Search scopes" autocomplete="off">${CLR}</div>${gs||'<p class="empty">No matching results</p>'}</div>
-  ${se?`<p class="msg err">${se}</p>`:''}<p class="ds"><span class="badge">Data-scoped</span> ${DS}</p></div></div>`}
+const isRead=x=>x[0].split(':').pop()==='read';
+const fltOk=(x,r)=>({all:1,read:isRead(x),write:!isRead(x),ds:x[2],sel:r.sc.has(x[0])})[F.flt];
+const FLT=[['all','All'],['read','Read'],['write','Write & Admin'],['ds','Data-scoped'],['sel','Selected']];
+/* the chosen role's scope list, grouped by module. A module opens when it has picks, unless the user opened or closed it */
+function scopeGroups(r){const q=F.rq.trim().toLowerCase();
+ const out=CAT.map(([m,md,list])=>{const vis=list.filter(x=>!q||(x[0]+' '+x[1]+' '+x[3]+' '+md).toLowerCase().includes(q)).filter(x=>!gone.has(x[0])||r.sc.has(x[0])||F.gone.includes(x[0])).filter(x=>fltOk(x,r)||F.gone.includes(x[0]));if(!vis.length)return'';
+  const live=list.filter(x=>!gone.has(x[0])),n=list.filter(x=>r.sc.has(x[0])).length,all=live.length&&live.every(x=>r.sc.has(x[0])),op=q||F.flt!=='all'||(F.gOpen.has(m)?F.gOpen.get(m):n>0);
+  return `<div class="grp ${op?'open':''}"><div class="gh"><input type="checkbox" data-gsel="${m}" ${all?'checked':''} ${n&&!all?'data-ind="1"':''} ${live.length?'':'disabled'} aria-label="Select all ${esc(md)} scopes"><button type="button" class="tg" data-act="grp" data-m="${m}" data-o="${op?1:0}" aria-expanded="${!!op}">${I.down}<span>${esc(md)}</span><span class="mc">${m}</span></button><span class="gc ${n?'has':''}">${n?`${n} / ${list.length} selected`:list.length}</span></div>
+  ${op?vis.map(x=>{const g=gone.has(x[0]);return `<label class="sc ${g?'off':''}"><input type="checkbox" data-sc="${x[0]}" ${r.sc.has(x[0])?'checked':''} ${g?'disabled':''}><span><span class="t"><span>${esc(x[3])}</span>${x[2]?`<span class="badge" title="${esc(DSH)}">Data-scoped</span>`:''}</span><small>${esc(x[1])}</small><small class="cd">${x[0]}</small>${x[2]?`<small>${esc(DSH)}</small>`:''}${g?'<small class="err">No longer available in MDO Platform</small>':''}</span></label>`}).join(''):''}</div>`}).join('');
+ return out||`<p class="empty">${q||F.flt!=='all'?'No matching scopes':'No assignable scopes yet'}</p>`}
+const DSH="Data scope depends on the account's Store / GSC / Factory / Supplier attributes.";
+/* Expand all / Collapse all, like the demo: only while no search or filter forces modules open */
+const visMods=r=>CAT.filter(([m,md,l])=>l.some(x=>!gone.has(x[0])||r.sc.has(x[0])||F.gone.includes(x[0])));
+const isOpen=(r,[m,,l])=>F.gOpen.has(m)?F.gOpen.get(m):l.some(x=>r.sc.has(x[0]));
+function tplMenu(){return `<div class="tpl"><div class="search">${I.find}<input data-tq value="${esc(F.tq||'')}" placeholder="Search templates" aria-label="Search templates" autocomplete="off">${CLR}</div><div class="tl" role="menu" aria-label="Role templates">${tplList()}</div></div>`}
+function tplList(){const q=(F.tq||'').trim().toLowerCase(),ok=t=>!q||[t.label,t.desc,t.cat,...t.tags].join(' ').toLowerCase().includes(q);
+ const cats=[...new Set(TPL.filter(ok).map(t=>t.cat))];if(!cats.length)return '<p class="empty">No matching templates</p>';
+ return `${cats.map(c=>`<h4>${esc(c)}</h4>${TPL.map((t,i)=>t.cat!==c||!ok(t)?'':`<button type="button" role="menuitem" data-act="tpl" data-i="${i}"><b>${esc(t.label)}</b><span class="chip">${nSc(t.sc.length)}</span><small>${esc(t.desc)}</small><span class="tags">${t.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</span></button>`).join('')}`).join('')}`}
+const nameHint='UPPER_SNAKE format (starts with A–Z, then A–Z, 0–9, _).';
 function reDraw(focus){const box=$('#re');if(!box)return;
- box.innerHTML=`<div class="rlist">${F.roles.map(reCard).join('')}</div><button type="button" class="link addr" data-act="add">${I.plus}Add role</button>`;
+ const role=id=>F.roles.find(r=>r.id===+id);if(!role(F.ropen))F.ropen=F.roles[0]?.id||0;const r=role(F.ropen);
+ const sub=o=>{const e=F.rtried&&rBad(o),u=usedN(o);return e?esc(rBad(o)):nSc(o.sc.size)+(u?` · Used by ${plural(u,'group')}`:'')};
+ const list=F.roles.map(o=>`<div class="riw"><button type="button" class="ritem ${F.rtried&&rBad(o)?'bad':''}" data-act="sel" data-id="${o.id}" aria-current="${o.id===r.id}"><b class="${o.name?'':'none'}">${o.name?esc(o.name):'Untitled role'}</b><small>${sub(o)}</small></button>${F.roles.length>1?`<button type="button" class="ib rdel" data-act="del" data-id="${o.id}" data-tip="Remove" aria-label="Remove ${esc(o.name||'Untitled role')}">${I.trash}</button>`:''}</div>`).join('');
+ const ne=F.rtried&&rNameErr(r),se=F.rtried&&rScErr(r),n=r.sc.size;
+ const th=r.from?`Applied ${r.fromN} ${r.fromN===1?'scope':'scopes'} — fine-tune below<button type="button" class="link undo" data-act="undo">Undo</button>`:'Replaces the selected scopes. You can adjust them after.';
+ const mods=visMods(r),allOpen=mods.length&&mods.every(g=>isOpen(r,g)),tog=!F.rq.trim()&&F.flt==='all'&&mods.length>1;
+ box.innerHTML=`<div class="side"><h3>Roles (${F.roles.length})</h3>${list}<button type="button" class="link addr" data-act="add">${I.plus}Add role</button></div>
+ <div class="main">
+  <div class="row"><label class="lab req" for="rn${r.id}">Role name</label><div><div class="field ${ne?'bad':''}"><input id="rn${r.id}" data-name="${r.id}" value="${esc(r.name)}" placeholder="e.g. VIEWER or DEMAND_PLANNER" class="mono" aria-describedby="rn${r.id}-m" aria-invalid="${!!ne}" autocomplete="off" spellcheck="false"></div><p class="msg ${ne?'err':''}" id="rn${r.id}-m">${ne?esc(ne):nameHint}</p></div></div>
+  <div class="row"><span class="lab" id="tpl-l">Start from template</span><div class="tplw sel"><button type="button" class="field" data-act="tplbtn" aria-haspopup="menu" aria-labelledby="tpl-l" aria-expanded="${!!F.tpl}"><span class="${r.from?'':'ph'}">${r.from?esc(r.from):'Apply a recommended role template...'}</span><span class="dn">${I.down}</span></button>${F.tpl?tplMenu():''}<p class="msg" aria-live="polite">${th}</p></div></div>
+  <div class="row"><span class="lab req">Scopes</span><div><div class="pick ${se?'bad':''}"><div class="search">${I.find}<input data-q value="${esc(F.rq)}" placeholder="Search scopes by name, module, or description" aria-label="Search scopes" autocomplete="off">${CLR}${tog?`<button type="button" class="link xall" data-xall="${allOpen?1:0}">${allOpen?'Collapse all':'Expand all'}</button>`:''}</div><div class="flt"><div class="chips2" role="group" aria-label="Filter scopes">${FLT.map(([k,l])=>`<button type="button" data-flt="${k}" aria-pressed="${F.flt===k}">${l}${k==='sel'?` (${n})`:''}</button>`).join('')}</div></div>${scopeGroups(r)}<div class="ssum ${se?'err':''}" ${se?'role="alert"':''}>${se?esc(se):`${n} ${n===1?'scope':'scopes'} selected`}</div></div></div></div>
+ </div>`;
  $$('[data-ind]',box).forEach(c=>c.indeterminate=true);
- const role=id=>F.roles.find(r=>r.id===+id),edit=()=>{F.api='';alertBox();paint2()};
- $$('[data-act]',box).forEach(b=>b.onclick=()=>{const a=b.dataset.act,r=role(b.dataset.id);
-  if(a==='add'){const n={id:F.rnext++,name:'',sc:new Set()};F.roles.push(n);F.ropen=n.id;reDraw('rn'+n.id);edit()}
-  if(a==='toggle'){F.ropen=F.ropen===r.id?0:r.id;reDraw(F.ropen?'rn'+r.id:'');if(!F.ropen)$(`#re [data-act=toggle][data-id="${r.id}"]`).focus()}
-  if(a==='del'){const i=F.roles.indexOf(r);F.roles.splice(i,1);if(F.ropen===r.id)F.ropen=0;reDraw();edit();(($$('#re [data-act=toggle]')[Math.max(0,i-1)])||$('#re .addr')).focus()}
-  if(a==='dup'){const b0=(r.name||'ROLE')+'_COPY';let nm=b0,k=2;while(F.roles.some(o=>o.name===nm))nm=b0+'_'+k++;const c={id:F.rnext++,name:nm,sc:new Set(r.sc)};F.roles.splice(F.roles.indexOf(r)+1,0,c);F.ropen=c.id;reDraw('rn'+c.id);edit()}
-  if(a==='grp'){const m=b.dataset.m;F.gOpen.has(m)?F.gOpen.delete(m):F.gOpen.add(m);reDraw();$(`#re [data-act=grp][data-m="${m}"]`)?.focus()}});
- const open=role(F.ropen);
- if(open){const ni=$('[data-name]',box),q=$('[data-q]',box);
-  ni.oninput=()=>{const p=ni.selectionStart,v=snake(ni.value);open.name=v;if(ni.value!==v){ni.value=v;ni.setSelectionRange(p,p)}   if(F.rtried){const e=rNameErr(open),m=$('#rn'+open.id+'-m');ni.closest('.field').classList.toggle('bad',!!e);ni.setAttribute('aria-invalid',!!e);m.classList.toggle('err',!!e);m.textContent=e||'Letters become UPPER_SNAKE as you type.';$('.open',box).classList.toggle('bad',!!rBad(open))}edit()};
-  q.oninput=()=>{F.rq=q.value;const at=q.selectionStart;reDraw();const n=$('#re [data-q]');n.focus();n.setSelectionRange(at,at)};q.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
-  $$('[data-sc]',box).forEach(c=>c.onchange=()=>{c.checked?open.sc.add(c.dataset.sc):open.sc.delete(c.dataset.sc);reDraw('');edit();$(`#re [data-sc="${c.dataset.sc}"]`)?.focus()});
-  $$('[data-gall]',box).forEach(c=>c.onchange=()=>{const l=CAT.find(x=>x[0]===c.dataset.gall)[1].filter(x=>!gone.has(x[0]));l.forEach(x=>c.checked?open.sc.add(x[0]):open.sc.delete(x[0]));reDraw();edit();$(`#re [data-gall="${c.dataset.gall}"]`)?.focus()})}
+ const edit=()=>{F.api='';alertBox();paint2();sum()},fresh=()=>{F.rq='';F.flt='all';F.tpl=0;F.gOpen=new Map()},hand=()=>{delete r.from;delete r.fromN;delete r.prev};
+ const act=(b,e)=>{const a=b.dataset.act,o=role(b.dataset.id);
+  if(a==='add'){if(F.roles.some(rBad)){reShowErr();return}const n={id:F.rnext++,name:'',sc:new Set()};F.roles.push(n);F.ropen=n.id;fresh();reDraw('rn'+n.id);edit()}
+  if(a==='sel'){F.ropen=o.id;fresh();reDraw();$(`#re [data-act=sel][data-id="${o.id}"]`).focus()}
+  if(a==='del'){const i=F.roles.indexOf(o);F.roles.splice(i,1);if(F.ropen===o.id){F.ropen=F.roles[Math.max(0,i-1)].id;fresh()}reDraw();edit();$$('#re .ritem')[Math.max(0,i-1)]?.focus()}
+  if(a==='grp'){const m=b.dataset.m;F.gOpen.set(m,b.dataset.o!=='1');reDraw();$(`#re [data-act=grp][data-m="${m}"]`)?.focus()}
+  if(a==='tplbtn'){e.stopPropagation();F.tpl=F.tpl?0:1;F.tq='';reDraw();(F.tpl?$('#re [data-tq]'):$('#re [data-act=tplbtn]'))?.focus()}
+  if(a==='tpl'){const t=TPL[+b.dataset.i];r.prev={name:r.name,sc:new Set(r.sc)};r.sc=new Set(t.sc.filter(x=>!gone.has(x)));if(!r.name){let nm=t.role,k=2;while(F.roles.some(x=>x.name===nm))nm=t.role+'_'+k++;r.name=nm}r.from=t.label;r.fromN=r.sc.size;fresh();reDraw();edit();$('#re [data-act=tplbtn]').focus()}
+  if(a==='undo'){r.name=r.prev.name;r.sc=r.prev.sc;hand();reDraw();edit();$('#re [data-act=tplbtn]').focus()}};
+ $$('[data-act]',box).forEach(b=>b.onclick=e=>act(b,e));
+ const tq=$('[data-tq]',box);if(tq){tq.oninput=()=>{F.tq=tq.value;const l=$('#re .tl');l.innerHTML=tplList();$$('[data-act]',l).forEach(b=>b.onclick=e=>act(b,e))};tq.onkeydown=e=>{if(e.key==='Enter')e.preventDefault();if(e.key==='ArrowDown'){e.preventDefault();$('#re .tl button')?.focus()}};
+  const m=$('#re .tpl'),mb=$('#re .main').getBoundingClientRect().bottom;m.style.maxHeight=Math.max(200,mb-m.getBoundingClientRect().top)+'px'}
+ const ni=$('[data-name]',box),q=$('[data-q]',box),it=$('#re .ritem[aria-current=true]');
+ ni.oninput=()=>{const p=ni.selectionStart,v=snake(ni.value);r.name=v;if(ni.value!==v){ni.value=v;ni.setSelectionRange(p,p)}
+  $('b',it).textContent=v||'Untitled role';$('b',it).className=v?'':'none';
+  if(F.rtried){const e=rNameErr(r),m=$('#rn'+r.id+'-m');ni.closest('.field').classList.toggle('bad',!!e);ni.setAttribute('aria-invalid',!!e);m.classList.toggle('err',!!e);m.textContent=e||nameHint;it.classList.toggle('bad',!!rBad(r));$('small',it).innerHTML=sub(r)}edit()};
+ q.oninput=()=>{F.rq=q.value;const at=q.selectionStart;reDraw();const n=$('#re [data-q]');n.focus();n.setSelectionRange(at,at)};q.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+ $$('[data-flt]',box).forEach(b=>b.onclick=()=>{F.flt=b.dataset.flt;reDraw();$(`#re [data-flt="${F.flt}"]`).focus()});
+ $$('[data-sc]',box).forEach(c=>c.onchange=()=>{c.checked?r.sc.add(c.dataset.sc):r.sc.delete(c.dataset.sc);hand();reDraw();edit();$(`#re [data-sc="${c.dataset.sc}"]`)?.focus()});
+ $$('[data-gsel]',box).forEach(c=>c.onchange=()=>{const m=c.dataset.gsel,on=c.checked,l=CAT.find(x=>x[0]===m)[2].filter(x=>!gone.has(x[0]));l.forEach(x=>on?r.sc.add(x[0]):r.sc.delete(x[0]));if(on)F.gOpen.set(m,true);hand();reDraw();edit();$(`#re [data-gsel="${m}"]`)?.focus()});
+ const xa=$('[data-xall]',box);if(xa)xa.onclick=()=>{const o=xa.dataset.xall!=='1';visMods(r).forEach(([m])=>F.gOpen.set(m,o));reDraw();$('#re [data-xall]')?.focus()};
  if(focus){const t=document.getElementById(focus);t?.focus();t?.scrollIntoView({block:'nearest'})}
- paint2();}
-function reShowErr(){F.rtried=true;const f=F.roles.find(rBad);if(f)F.ropen=f.id;reDraw();
- const t=f?(rNameErr(f)?$('#rn'+f.id):$('#re [data-q]')):$('#re .addr');t?.focus();(f?$('#re .open'):t)?.scrollIntoView({block:'nearest'})}
+ paint2();sum()}
+/* close the template menu on a click outside it or on Escape */
+document.addEventListener('click',e=>{if(F?.tpl&&!e.target.closest('.tplw')){F.tpl=0;reDraw()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&F?.tpl){e.stopPropagation();F.tpl=0;reDraw();$('#re [data-act=tplbtn]')?.focus()}},true);
+function reShowErr(){F.rtried=true;const f=F.roles.find(rBad);if(f&&F.ropen!==f.id){F.ropen=f.id;F.rq='';F.flt='all';F.tpl=0;F.gOpen=new Map()}reDraw();
+ const t=f?(rNameErr(f)?$('#rn'+f.id):$('#re [data-q]')):$('#re .addr');t?.focus();t?.scrollIntoView({block:'nearest'})}
 
 function next(){
  if(F.busy)return;
+ if(wantsRoles()&&F.step===1){const e={...errs1(),code:errs2().code},k=Object.keys(e).find(k=>e[k]);
+  if(k){Object.keys(e).forEach(k=>F.seen.add(k));paint1();paint2();const t=$('#'+k);t?.focus();t?.scrollIntoView({block:'nearest'});return}
+  F.step=2;F.tpl=0;draw();$('#rn'+(F.roles.find(r=>r.id===F.ropen)||F.roles[0]).id)?.focus();return}
  if(!valid()){const e=errs();Object.keys(e).forEach(k=>F.seen.add(k));if(!F.edit)paint1();paint2();
-  const k=Object.keys(e).find(k=>e[k]);if(e.roles)F.rtried=true;if(F.mode==='new'||F.edit)reDraw();
-  if(k==='roles'){reShowErr();return}
+  const k=Object.keys(e).find(k=>e[k]);if(e.roles)F.rtried=true;
+  if(k==='roles'){if(split())reShowErr();else{F.step=2;draw();reShowErr()}return}
+  if(F.step===2){F.step=1;draw();Object.keys(e).forEach(k=>F.seen.add(k));paint1();paint2()}
   const t=k==='app'?($('#lq')||$('#list .link')):$('#'+k);t?.focus();t?.scrollIntoView({block:'nearest'});return}
  if(F.edit){saveRoles();return}
  F.busy=true;F.api='';alertBox();foot();$('#body').inert=true;fired=false;hint();later(1100,respond);}
 /* scopes added since the dialog opened: the ones MDO can reject */
 const addedScope=()=>{const was=new Set(F.edit?F.was.flatMap(r=>r.sc):[]);return F.roles.flatMap(r=>[...r.sc]).find(x=>!was.has(x))};
 function loseScope(x){once();gone.add(x);F.gone.push(x);F.roles.forEach(r=>r.sc.delete(x));F.rq='';
- const r=F.roles.find(r=>!r.sc.size)||F.roles[0];if(r)F.ropen=r.id;const m=CAT.find(c=>c[1].some(y=>y[0]===x))[0];F.gOpen.add(m);
- F.api=`${x} is no longer available in MDO Platform. Check your roles and try again.`;alertBox();foot();reDraw();$(`#re [data-sc="${x}"]`)?.closest('.sc')?.scrollIntoView({block:'nearest'})}
+ const r=F.roles.find(r=>!r.sc.size)||F.roles[0];if(r)F.ropen=r.id;const m=CAT.find(c=>c[2].some(y=>y[0]===x))[0];F.gOpen.set(m,true);F.rq='';F.flt='all';
+ F.api=`${DN[x]||x} (${x}) is no longer available in MDO Platform. Check your roles and try again.`;alertBox();foot();reDraw();$(`#re [data-sc="${x}"]`)?.closest('.sc')?.scrollIntoView({block:'nearest'})}
 function respond(){
  const o=opt('out'),mdo=isMdo(),n=mdo&&F.mode==='new';F.busy=false;$('#body').inert=false;
  
  if(n){let hit=apps.find(a=>a.code.toLowerCase()===F.code.toLowerCase());
   if(!hit&&o==='409'){hit={code:F.code,roles:[],linked:''};apps.push(hit)}
-  if(hit){once();F.codeApi=hit;foot();paint2();$('#code').focus();return}
+  if(hit){once();F.codeApi=hit;F.step=1;draw();F.seen.add('code');paint2();$('#code').focus();return}
   if(o==='400'){loseScope(addedScope());return}}
- if(mdo&&o==='503'){once();F.api='MDO Platform is unavailable. Your changes are kept, so you can try again later.';alertBox();foot();$('#go').focus({focusVisible:false});return}
+ if(mdo&&o==='503'){once();F.api='MDO Platform is unavailable or not up to date. Your changes are kept, so you can try again later.';alertBox();foot();$('#go').focus({focusVisible:false});return}
  const half=mdo&&o==='half';if(half)once();
  const {name,cb,so,role,secret,mode,code,codeTouched,app,roles,rnext}=F,form=structuredClone({name,cb,so,role,secret,mode,code,codeTouched,app,roles,rnext,ropen:0});
  if(F.redo)cards=cards.filter(c=>c.k!==F.redo);
@@ -739,7 +841,7 @@ function once(){fired=opt('out');setOpt('out','ok');hint()}
 /* says what still has to be pressed for the chosen failure to show */
 function hint(){const v=opt('out'),C='在 Create Application 按 Create 就會出現。';
  $('#hint').textContent=v==='ok'?({409:'已觸發。換一個 App key 再送出就會成功。',400:'已觸發。重選 scope 再送出就會成功。',503:'已觸發。再送出一次就會成功。'}[fired]||''):
- F&&!F.edit?(!isMdo()?'Role Source 選 MDO Platform 才會出現。':F.mode==='old'&&v!=='503'&&v!=='half'?'MDO App 選 Create a new App 才會出現。':F.mode==='new'&&!F.roles.some(r=>r.sc.size)?'先替角色勾一個 scope，再按 Create。':'按 Create 就會出現。'):
+ F&&!F.edit?(!isMdo()?'Role Source 選 MDO Platform 才會出現。':F.mode==='old'&&v!=='503'&&v!=='half'?'MDO App 選 Create a new App 才會出現。':F.mode==='new'&&!F.roles.some(r=>r.sc.size)?'先替角色勾一個 scope，再按 Create。':F.mode==='new'&&F.step===1?'按 Next，再按 Create 就會出現。':'按 Create 就會出現。'):
  F?(v==='503'?(changed()?'按 Save 就會出現。':'先改一下角色，再按 Save。'):v==='400'?(addedScope()?'按 Save 就會出現。':'先多勾一個 scope，再按 Save。'):C):
  view?.page==='assign'?(v==='503'?'指派群組後按 Save 就會出現。':C):
  view&&isM(view.c)&&spaOf(view.c).custom&&(v==='503'||v==='400')?'打開 Edit Roles，改完按 Save 就會出現。':C}
@@ -747,7 +849,7 @@ function hint(){const v=opt('out'),C='在 Create Application 按 Create 就會�
 function prep(v){
  if(v==='ok'||F?.busy||$('#ask').innerHTML||view&&!F)return;
  const free=r=>ALL.find(x=>!r.sc.has(x)&&!gone.has(x));
- if(F?.edit){if((v==='503'&&!changed())||(v==='400'&&!addedScope())){const r=F.roles.find(free);if(r){const x=free(r);r.sc.add(x);F.ropen=r.id;F.gOpen.add(x.split(':')[0]);reDraw();$(`#re [data-sc="${x}"]`)?.closest('.sc')?.scrollIntoView({block:'nearest'})}}return}
+ if(F?.edit){if((v==='503'&&!changed())||(v==='400'&&!addedScope())){const r=F.roles.find(free);if(r){const x=free(r);r.sc.add(x);F.ropen=r.id;F.gOpen.set(x.split(':')[0],true);reDraw();$(`#re [data-sc="${x}"]`)?.closest('.sc')?.scrollIntoView({block:'nearest'})}}return}
  if(!F)openDlg();let n=0;const set=(k,x)=>{F[k]=x;n++};
  if(opt('load')!=='ok'){setOpt('load','ok');set('load','')}
  if(nameErr(F.name))set('name','Dealer Service Portal');
@@ -760,7 +862,7 @@ function prep(v){
   if(F.roles.some(rBad)||!F.roles.length){set('roles',[{id:1,name:'ADMIN',sc:new Set(['config-bom:order:read','config-bom:parts:read'].filter(x=>!gone.has(x)).concat(gone.has('config-bom:order:read')?[free({sc:new Set()})]:[]))}]);F.rnext=2;F.ropen=0}}
  if(n){F.seen.clear();F.api='';alertBox();draw()}$('#go').focus({focusVisible:false})}
 $$('#proto [name=out]').forEach(r=>r.onchange=()=>{fired=false;prep(r.value);hint()});
-$$('#proto [name=load]').forEach(r=>r.onchange=()=>{if(!F)return;F.load='';if(opt('load')==='off'&&!F.edit&&isMdo()){F.role='None';draw();return}if(onMdo())fetchList();else draw()});
+$$('#proto [name=load]').forEach(r=>r.onchange=()=>{if(!F)return;F.load='';if(opt('load')==='off'&&!F.edit&&isMdo()){F.role='None';F.step=1;draw();return}if(onMdo())fetchList();else draw()});
 $('#fill').onclick=()=>{if(F?.busy)return;$('#ask').innerHTML='';if(F?.edit)closeDlg();if(opt('load')==='off')setOpt('load','ok');if(view)nav(null);if(!F)openDlg();
  Object.assign(F,{redo:null,name:'Dealer Service Portal',cb:['https://dealer-service.example.com/api/auth/callback'],so:[''],role:'MDO Platform',codeTouched:false,codeApi:null,code:'gac-dealer-service-portal',mode:'new',api:'',...reState([{id:1,name:'ADMIN',sc:new Set(['config-bom:order:read','config-bom:parts:read','reservation:read'].filter(x=>!gone.has(x)))},{id:2,name:'VIEWER',sc:new Set(['config-bom:parts:read'].filter(x=>!gone.has(x)))}],3,0)});F.seen.clear();alertBox();draw()};
 $('#reset').onclick=reset;
