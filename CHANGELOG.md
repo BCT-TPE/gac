@@ -2,6 +2,21 @@
 
 GAC × MDO Platform prototype 的更新與推送紀錄，最新的在最上面。每次推送都要先在這裡新增一筆，跟著同一次 push 一起推上去。
 
+## 2026-12-24
+
+**新增 design-system.html：套用 design-system-kit 的新外觀版本**
+- 新增一個獨立檔案 `design-system.html`。原本的 `index.html` 不變，兩版可以並排比較。
+- 整頁改用 design-system-kit 的 `ds-` 元件和 tokens。kit 的 CSS 和 JS 已內嵌在檔案裡，直接打開就能看，不用另外下載 kit。
+- 除了 Application，另外四頁（Users、User Group、Provisioning、Attributes）也照 DEV 資料改成新外觀。User Group 頁拿掉重複的 Reset；Provisioning 的 Approve 和 Reject 改成並排的按鈕，並加上狀態顏色。
+- Existing App 清單改成跟 Ted 的 mock 一致，共 4 個 App：Config BOM、Bonded Warehouse、Platform、Reservation。每列顯示「名稱 (key)」和「Mapped to N applications / Not mapped yet」。
+- 建立視窗：MDO App 的設定改成縮排在 Role Source 卡片下方，左邊有一條線；Use an existing App 和 Create a new App 改成 segment 切換。
+- 卡片的 Role Source 旁標示「Built-in App」或「Custom App」。
+- Built-in App 的詳細頁加上 Change App：先選要換成的 MDO App，再確認會被解除綁定的 Group。
+- Edit Roles 刪除已存在的角色時，會先跳確認視窗，列出會被解除綁定的 Group。
+- 加上 Lapsed scope（照 mock）：失效的 scope 會被劃掉並標「(Lapsed)」；只剩失效 scope 的角色標「No active permissions」；Edit Roles 打開時會自動取消勾選，並顯示提示。示範資料在 MDO Dealer Portal：ADMIN 多一個 `legacy:retired:read`，另新增 RETIRED_ONLY 角色。
+
+**推送：** BCT-TPE/gac `main`
+
 ## 2026-12-23
 
 **新增 CHANGELOG.md**
